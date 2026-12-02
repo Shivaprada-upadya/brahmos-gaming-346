@@ -1,4 +1,4 @@
-import { CHANNEL } from '@/constants';
+import catalogJson from './catalog.json';
 
 export interface CatalogData {
   channel: {
@@ -22,14 +22,12 @@ export interface CatalogData {
     thumbnail: string;
     videoIds: string[];
   }>;
+  _meta?: {
+    source: string;
+    lastSynced: string | null;
+    syncMethod: string;
+    note: string;
+  };
 }
 
-export const catalog: CatalogData = {
-  channel: {
-    name: CHANNEL.name,
-    handle: CHANNEL.handle,
-    youtubeUrl: CHANNEL.youtubeUrl,
-  },
-  videos: [],
-  playlists: [],
-};
+export const catalog: CatalogData = catalogJson;

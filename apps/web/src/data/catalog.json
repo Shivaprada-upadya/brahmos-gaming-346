@@ -1,0 +1,15 @@
+{
+  "channel": {
+    "name": "Brahmos Gaming",
+    "handle": "@brahmosgaming346",
+    "youtubeUrl": "https://www.youtube.com/@brahmosgaming346"
+  },
+  "videos": [],
+  "playlists": [],
+  "_meta": {
+    "source": "manual-import",
+    "lastSynced": null,
+    "syncMethod": "none",
+    "note": "Channel https://www.youtube.com/@brahmosgaming346 returned HTTP 404 when inspected. No public videos or playlists could be verified. Catalog is intentionally empty. Do not invent video IDs, titles, dates, or statistics."
+  }
+}

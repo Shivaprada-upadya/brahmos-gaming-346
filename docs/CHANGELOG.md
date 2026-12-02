@@ -25,3 +25,13 @@
 - Created utils: cn, date, youtube (URL validation, embed/watch/thumbnail URLs)
 - Created empty catalog data (to be populated in Phase 2)
 - Created unit tests: youtube.test.ts, useCatalog.test.ts, setupTests.ts
+
+## 0.0.3 — 2026-12-03 — Phase 2: YouTube content catalog
+
+- Inspected public channel https://www.youtube.com/@brahmosgaming346 — returned HTTP 404 (not publicly accessible)
+- Inspected /c/ and /user/ URL variants — both 404
+- Web search found no matching channel
+- Created apps/web/src/data/catalog.json — empty verified catalog structure with _meta documentation
+- Updated apps/web/src/data/catalog.ts to import from catalog.json
+- Catalog intentionally empty: no video IDs, titles, dates, or statistics invented (per requirement)
+- Validation script (scripts/validate-video-catalog.js) passes with empty catalog
