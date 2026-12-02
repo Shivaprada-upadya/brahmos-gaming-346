@@ -1,6 +1,4 @@
 import { Video } from '@/types';
-import { Link } from 'react-router-dom';
-import { getYouTubeThumbnailUrl, isValidVideoId } from '@/utils/youtube';
 import { VideoCard } from './VideoCard';
 
 interface RelatedVideosProps {

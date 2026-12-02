@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useCatalog, searchVideos, sortVideos } from '@/hooks/useCatalog';
 import { VideoCard } from '@/components/video/VideoCard';
-import { Search, Sort, Clock, AZ, Video as VideoIcon } from 'lucide-react';
+import { Search, Sort, Clock, AZ } from 'lucide-react';
 import { CHANNEL } from '@/constants';
-import { cn } from '@/utils/cn';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';

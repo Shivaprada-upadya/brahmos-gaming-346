@@ -1,4 +1,4 @@
-import { CHANNEL, YOUTUBE } from '@/constants';
+import { CHANNEL } from '@/constants';
 import { VideoCard } from '@/components/video/VideoCard';
 import { EmptyState } from '@/components/common/EmptyState';
 

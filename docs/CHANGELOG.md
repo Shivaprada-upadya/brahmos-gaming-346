@@ -35,3 +35,19 @@
 - Updated apps/web/src/data/catalog.ts to import from catalog.json
 - Catalog intentionally empty: no video IDs, titles, dates, or statistics invented (per requirement)
 - Validation script (scripts/validate-video-catalog.js) passes with empty catalog
+- Documented channel 404 finding and YouTube Data API v3 sync procedure in YOUTUBE_INTEGRATION.md
+
+## 0.0.4 — 2026-12-03 — Phase 3: Complete website implementation
+
+- All Phase 3 website features scaffolded in Phase 1 and verified for consistency in Phase 3
+- Homepage: hero, search, latest videos, YouTube subscribe CTA
+- Videos page: responsive grid, search by title/description, sort by date/title, video count
+- Video detail page: lazy official YouTube embed, title, description, publication date, share, open on YouTube, subscribe, related videos
+- Playlists page: grid layout (empty state — populated when catalog has data)
+- About page: brand introduction, channel link, subscribe action
+- Privacy page: YouTube embed disclosure, external services, analytics, cookies/local storage, contact placeholder
+- NotFound page: 404 with go-home action
+- Responsive mobile navigation: drawer menu in Header
+- Empty and error states: EmptyState, ErrorState components
+- Fixed unused imports across pages and components for clean TypeScript strict compilation
+- Content note: catalog is empty (channel @brahmosgaming346 returns HTTP 404); all content pages render empty states — no video metadata fabricated

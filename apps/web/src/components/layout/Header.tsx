@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 import { useIsMobile } from '@/hooks/useMediaQuery';
-import { CHANNEL, ROUTES, BRAND } from '@/constants';
+import { CHANNEL, ROUTES } from '@/constants';
 import { cn } from '@/utils/cn';
 import { Play, GitHub, ExternalLink, Menu, X, Youtube } from 'lucide-react';
 

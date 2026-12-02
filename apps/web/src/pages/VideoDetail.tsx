@@ -1,5 +1,4 @@
-import { useState, useMemo } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useCatalog, getVideoById, getRelatedVideos } from '@/hooks/useCatalog';
 import { YouTubeEmbed } from '@/components/video/YouTubeEmbed';
 import { RelatedVideos } from '@/components/video/RelatedVideos';
@@ -14,7 +13,6 @@ import { ErrorState } from '@/components/common/ErrorState';
 
 export default function VideoDetail() {
   const { videoId } = useParams<{ videoId: string }>();
-  const navigate = useNavigate();
   const { catalog, loading = false, error } = useCatalog();
 
   const video = videoId ? getVideoById(videoId) : undefined;
