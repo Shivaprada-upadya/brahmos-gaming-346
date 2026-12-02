@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { useCatalog } from '@/hooks/useCatalog';
 import { VideoCard } from '@/components/video/VideoCard';
 import { Search, Play } from 'lucide-react';
-import { CHANNEL, YOUTUBE, ROUTES } from '@/constants';
-import { cn } from '@/utils/cn';
+import { YOUTUBE, ROUTES } from '@/constants';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';

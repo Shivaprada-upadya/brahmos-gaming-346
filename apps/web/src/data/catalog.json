@@ -1,8 +1,8 @@
 {
   "channel": {
     "name": "Brahmos Gaming",
-    "handle": "@brahmosgaming346",
-    "youtubeUrl": "https://www.youtube.com/@brahmosgaming346"
+    "handle": "@brahmosgaming3468",
+    "youtubeUrl": "https://www.youtube.com/@brahmosgaming3468"
   },
   "videos": [],
   "playlists": [],
@@ -10,6 +10,6 @@
     "source": "manual-import",
     "lastSynced": null,
     "syncMethod": "none",
-    "note": "Channel https://www.youtube.com/@brahmosgaming346 returned HTTP 404 when inspected. No public videos or playlists could be verified. Catalog is intentionally empty. Do not invent video IDs, titles, dates, or statistics."
+    "note": "Channel https://www.youtube.com/@brahmosgaming3468 is accessible (page loads successfully). However, YouTube is a single-page application and video metadata loads client-side, so no video IDs, titles, dates, or statistics could be extracted programmatically without YouTube Data API v3 credentials. Per the mandatory rule 'Do not invent YouTube video IDs, titles, dates or statistics,' the catalog remains intentionally empty. To populate the catalog, obtain a YouTube Data API v3 key, retrieve the channel's uploads playlist ID, and use playlistItems.list with pagination (see docs/YOUTUBE_INTEGRATION.md)."
   }
 }

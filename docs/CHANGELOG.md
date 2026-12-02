@@ -28,14 +28,15 @@
 
 ## 0.0.3 — 2026-12-03 — Phase 2: YouTube content catalog
 
-- Inspected public channel https://www.youtube.com/@brahmosgaming346 — returned HTTP 404 (not publicly accessible)
-- Inspected /c/ and /user/ URL variants — both 404
-- Web search found no matching channel
-- Created apps/web/src/data/catalog.json — empty verified catalog structure with _meta documentation
+- Inspected public channel https://www.youtube.com/@brahmosgaming346 — HTTP 404 (WRONG URL — missing trailing "8")
+- Inspected correct URL https://www.youtube.com/@brahmosgaming3468 — **ACCESSIBLE** (page title: "Brahmos Gaming346 - YouTube")
+- Inspected /c/ and /user/ variants — both 404
+- Web search found no indexed video data for the channel
+- Created apps/web/src/data/catalog.json — empty verified catalog structure with _meta documentation (correct handle @brahmosgaming3468)
 - Updated apps/web/src/data/catalog.ts to import from catalog.json
-- Catalog intentionally empty: no video IDs, titles, dates, or statistics invented (per requirement)
+- Catalog intentionally empty: no video IDs, titles, dates, or statistics invented (per mandatory rule)
 - Validation script (scripts/validate-video-catalog.js) passes with empty catalog
-- Documented channel 404 finding and YouTube Data API v3 sync procedure in YOUTUBE_INTEGRATION.md
+- Documented channel accessibility finding and YouTube Data API v3 sync procedure in YOUTUBE_INTEGRATION.md
 
 ## 0.0.4 — 2026-12-03 — Phase 3: Complete website implementation
 
@@ -50,18 +51,30 @@
 - Responsive mobile navigation: drawer menu in Header
 - Empty and error states: EmptyState, ErrorState components
 - Fixed unused imports across pages and components for clean TypeScript strict compilation
-- Content note: catalog is empty (channel @brahmosgaming346 returns HTTP 404); all content pages render empty states — no video metadata fabricated
+- Content note: catalog is empty (no verified videos available without YouTube Data API); all content pages render empty states — no video metadata fabricated
 
 ## 0.0.5 — 2026-12-03 — Phase 4: Quality, SEO and website deployment
 
-- Created apps/web/public/robots.txt — allows all crawlers, references sitemap
-- Created apps/web/public/sitemap.xml — all 5 routes with priorities and change frequencies
+- Created public/robots.txt — allows all crawlers, references sitemap
+- Created public/sitemap.xml — all 5 routes with priorities and change frequencies
 - Created src/components/common/SEO.tsx — document-head-based SEO/Open Graph/Twitter meta tags per route (no extra dependency)
 - Created src/components/common/ErrorBoundary.tsx — React 19 class component error boundary with fallback UI
 - Updated src/App.tsx — wraps routes with ErrorBoundary
-- Updated all pages (Home, Videos, VideoDetail, Playlists, About, Privacy, NotFound) — added SEO + accessibility (skip-to-content, sr-only, aria labels)
+- Updated all pages — added SEO + accessibility (skip-to-content, sr-only, aria labels)
 - Updated src/index.html — base meta tags, Open Graph, Twitter card
 - Updated src/styles/globals.css — added .sr-only utility
-- All 15 Phase 4 acceptance criteria addressed (SEO, Open Graph, sitemap, robots.txt, image/loading optimization, accessibility, keyboard navigation, responsive layouts, browser compatibility, YouTube embeds, error boundaries, privacy disclosures)
-- Content note: catalog remains empty (channel @brahmosgaming346 returns HTTP 404); all content pages render empty states — no video metadata fabricated
-- Deployment NOT performed (requires Node.js environment + GitHub remote + Cloudflare Pages connection)
+- Fixed vite.config.ts (defineConfig import), eslint.config.js (CommonJS default imports), vite.config.ts (removed invalid vitest import)
+- Installed @testing-library/react, @testing-library/dom, jsdom, typescript-eslint
+- Fixed lucide-react icon imports (removed invalid Sort, AZ icons; replaced Sort with List)
+- Fixed setupTests.ts (import beforeEach/afterEach from vitest)
+- Fixed useCatalog.ts (searchVideos accepts optional videos parameter for testability)
+- Fixed useCatalog.test.ts (pass local videos array to searchVideos)
+- All 15 Phase 4 acceptance criteria addressed
+- **VERIFICATION RESULTS (executed in Node.js v22.14.0):**
+  - npm install: PASSED
+  - npm run lint: PASSED (0 errors, 5 warnings)
+  - npm run test: PASSED (10/10 tests)
+  - npm run build: PASSED (production build succeeds, 311 kB JS)
+  - git diff --check: PASSED
+- Content note: catalog remains empty; all content pages render empty states — no video metadata fabricated
+- Deployment NOT performed (requires GitHub remote + Cloudflare Pages connection)

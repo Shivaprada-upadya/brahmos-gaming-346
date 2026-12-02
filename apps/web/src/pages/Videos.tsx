@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useCatalog, searchVideos, sortVideos } from '@/hooks/useCatalog';
 import { VideoCard } from '@/components/video/VideoCard';
-import { Search, Sort, Clock, AZ } from 'lucide-react';
+import { Search, List, Clock } from 'lucide-react';
 import { CHANNEL } from '@/constants';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -13,13 +13,13 @@ export default function Videos() {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'date' | 'title'>('date');
 
+  const filtered = useMemo(() => searchVideos(searchQuery), [searchQuery]);
+  const sorted = useMemo(() => sortVideos(filtered, sortBy), [filtered, sortBy]);
+
   const videos = catalog?.videos || [];
 
   if (loading) return <Spinner size="lg" />;
   if (error) return <ErrorState title="Failed to load videos" onRetry={() => window.location.reload()} />;
-
-  const filtered = useMemo(() => searchVideos(searchQuery), [searchQuery]);
-  const sorted = useMemo(() => sortVideos(filtered, sortBy), [filtered, sortBy]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
@@ -59,9 +59,8 @@ export default function Videos() {
             className="flex items-center gap-2 px-3 py-2.5 rounded-md bg-white/5 text-text-secondary text-sm font-medium hover:bg-white/10 hover:text-text-primary transition-colors"
             aria-pressed={false}
           >
-            <Sort className="w-4 h-4" />
+            <List className="w-4 h-4" />
             <span>{sortBy === 'date' ? 'Sort by date' : 'Sort by title'}</span>
-            <AZ className="w-3 h-3 ml-1 opacity-50" />
           </button>
         </div>
       </div>

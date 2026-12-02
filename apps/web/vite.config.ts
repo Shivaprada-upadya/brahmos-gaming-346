@@ -1,9 +1,8 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import { defineVitestConfig } from 'vitest/config';
 import path from 'path';
 
-export default defineVitestConfig({
+export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {

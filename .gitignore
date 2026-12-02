@@ -42,3 +42,6 @@ android/
 
 # Coverage
 coverage/
+
+# Duplicate nested repo from typo writes (not part of the actual project)
+brahmos-gaming/

@@ -12,9 +12,12 @@ export function getRelatedVideos(videoId: string, limit = 6) {
   return catalog.videos.filter((v) => v.videoId !== videoId).slice(0, limit);
 }
 
-export function searchVideos(query: string) {
+export function searchVideos(
+  query: string,
+  videos: typeof catalog.videos = catalog.videos,
+) {
   const lower = query.toLowerCase();
-  return catalog.videos.filter(
+  return videos.filter(
     (v) =>
       v.title.toLowerCase().includes(lower) ||
       v.description.toLowerCase().includes(lower),

@@ -1,12 +1,7 @@
-import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { CHANNEL, YOUTUBE } from '@/constants';
-import { cn } from '@/utils/cn';
-
-interface HeroProps {}
+import { YOUTUBE } from '@/constants';
 
 export default function Hero() {
-  const [scrollToVideos, setScrollToVideos] = useState(false);
 
   return (
     <section className="relative overflow-hidden bg-secondary py-20 md:py-32">
@@ -24,7 +19,7 @@ export default function Hero() {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
-            onClick={() => setScrollToVideos(true)}
+            onClick={() => window.location.href = '/videos'}
             className="flex items-center gap-2 px-6 py-3 bg-accent text-primary text-sm font-bold tracking-wider hover:bg-red-600 transition-colors"
           >
             Browse videos <ArrowRight className="w-4 h-4" />

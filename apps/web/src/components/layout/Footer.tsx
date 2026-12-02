@@ -1,4 +1,4 @@
-import { CHANNEL, YOUTUBE } from '@/constants';
+import { YOUTUBE } from '@/constants';
 import { Youtube } from 'lucide-react';
 
 export default function Footer() {

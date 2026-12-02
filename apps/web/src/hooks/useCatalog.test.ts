@@ -21,19 +21,19 @@ describe('Catalog utilities', () => {
 
   describe('searchVideos', () => {
     it('searches by title', () => {
-      const results = searchVideos('zebra');
+      const results = searchVideos('zebra', videos);
       expect(results).toHaveLength(1);
       expect(results[0].videoId).toBe('a');
     });
 
     it('searches by description', () => {
-      const results = searchVideos('desc b');
+      const results = searchVideos('desc b', videos);
       expect(results).toHaveLength(1);
       expect(results[0].videoId).toBe('b');
     });
 
     it('returns empty for no match', () => {
-      const results = searchVideos('nonexistent');
+      const results = searchVideos('nonexistent', videos);
       expect(results).toHaveLength(0);
     });
   });

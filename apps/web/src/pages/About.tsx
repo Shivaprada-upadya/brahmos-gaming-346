@@ -1,4 +1,4 @@
-import { CHANNEL, YOUTUBE } from '@/constants';
+import { YOUTUBE } from '@/constants';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
 import { SEO } from '@/components/common/SEO';
