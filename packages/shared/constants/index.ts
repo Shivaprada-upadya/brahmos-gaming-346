@@ -1,0 +1,35 @@
+// Shared constants — Brahmos Gaming
+
+export const CHANNEL = {
+  name: 'Brahmos Gaming',
+  handle: '@brahmosgaming346',
+  youtubeUrl: 'https://www.youtube.com/@brahmosgaming346',
+} as const;
+
+export const YOUTUBE = {
+  embedOrigin: 'https://www.youtube.com',
+  embedUrl: (videoId: string) => `https://www.youtube.com/embed/${videoId}`,
+  watchUrl: (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`,
+  channelUrl: 'https://www.youtube.com/@brahmosgaming346',
+  subscribeUrl: 'https://www.youtube.com/@brahmosgaming346?sub_confirmation=1',
+} as const;
+
+export const ROUTES = {
+  home: '/',
+  videos: '/videos',
+  video: '/videos/:videoId',
+  playlists: '/playlists',
+  about: '/about',
+  privacy: '/privacy',
+} as const;
+
+export const BRAND = {
+  primaryBackground: '#090B10',
+  secondaryBackground: '#121722',
+  cardBackground: '#171D28',
+  primaryAccent: '#E63946',
+  primaryText: '#FFFFFF',
+  secondaryText: '#A1A8B3',
+} as const;
+
+export const VALID_VIDEO_ID = /^[a-zA-Z0-9_-]{11}$/;

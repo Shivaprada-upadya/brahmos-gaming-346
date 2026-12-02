@@ -1,0 +1,34 @@
+// Shared types — Brahmos Gaming
+export interface Video {
+  videoId: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  publishedAt: string;
+  playlistIds: string[];
+  visibility: 'public' | 'private' | 'unlisted';
+}
+
+export interface Playlist {
+  playlistId: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  videoIds: string[];
+}
+
+export interface Channel {
+  name: string;
+  handle: string;
+  youtubeUrl: string;
+}
+
+export interface Catalog {
+  channel: Channel;
+  videos: Video[];
+  playlists: Playlist[];
+}
+
+export type SortBy = 'date' | 'title';
+
+export type Visibility = 'public' | 'private' | 'unlisted';

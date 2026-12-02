@@ -1,0 +1,23 @@
+{
+  "name": "brahmos-gaming",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Brahmos Gaming - branded platform to discover and watch existing videos from the Brahmos Gaming YouTube channel",
+  "workspaces": ["apps/web"],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "test": "npm run test --workspace=apps/web",
+    "preview": "npm run preview --workspace=apps/web"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brahmos-gaming/brahmos-gaming.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

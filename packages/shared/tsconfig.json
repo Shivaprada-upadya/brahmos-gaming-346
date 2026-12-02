@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "declarationMap": true,
+    "noEmit": true,
+    "composite": true,
+    "jsx": "react-jsx"
+  },
+  "include": ["types/index.ts", "constants/index.ts", "utils/index.ts"]
+}

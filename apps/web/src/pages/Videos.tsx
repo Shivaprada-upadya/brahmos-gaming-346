@@ -1,0 +1,77 @@
+import { useState, useMemo } from 'react';
+import { useCatalog, searchVideos, sortVideos } from '@/hooks/useCatalog';
+import { VideoCard } from '@/components/video/VideoCard';
+import { Search, Sort, Clock, AZ, Video as VideoIcon } from 'lucide-react';
+import { CHANNEL } from '@/constants';
+import { cn } from '@/utils/cn';
+import { Spinner } from '@/components/common/Spinner';
+import { EmptyState } from '@/components/common/EmptyState';
+import { ErrorState } from '@/components/common/ErrorState';
+
+export default function Videos() {
+  const { catalog, loading = false, error } = useCatalog();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<'date' | 'title'>('date');
+
+  const videos = catalog?.videos || [];
+
+  if (loading) return <Spinner size="lg" />;
+  if (error) return <ErrorState title="Failed to load videos" onRetry={() => window.location.reload()} />;
+
+  const filtered = useMemo(() => searchVideos(searchQuery), [searchQuery]);
+  const sorted = useMemo(() => sortVideos(filtered, sortBy), [filtered, sortBy]);
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 className="font-display font-bold text-3xl text-text-primary mb-1">Video Library</h1>
+          <p className="text-text-secondary">
+            All verified videos from the {CHANNEL.name} YouTube channel
+          </p>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary/50" />
+            <input
+              type="text"
+              placeholder="Search by title or description..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-primary border border-white/10 rounded-lg text-text-primary focus:outline-none focus:border-accent transition-colors text-sm"
+            />
+          </div>
+          <button
+            onClick={() => setSortBy(sortBy === 'date' ? 'title' : 'date')}
+            className="flex items-center gap-2 px-3 py-2.5 rounded-md bg-white/5 text-text-secondary text-sm font-medium hover:bg-white/10 hover:text-text-primary transition-colors"
+          >
+            <Sort className="w-4 h-4" />
+            <span>{sortBy === 'date' ? 'Sort by date' : 'Sort by title'}</span>
+            <AZ className="w-3 h-3 ml-1 opacity-50" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-4 text-sm text-text-secondary mb-2">
+        <Clock className="w-4 h-4" /> <span>{sorted.length} video{sorted.length !== 1 ? 's' : ''}</span>
+      </div>
+
+      {sorted.length === 0 ? (
+        <EmptyState
+          title={searchQuery ? 'No videos found' : 'No videos available'}
+          description={
+            searchQuery
+              ? `No videos match "${searchQuery}". Try a different search term.`
+              : 'The Brahmos Gaming channel has no public videos available at the moment.'
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          {sorted.map((video) => (
+            <VideoCard key={video.videoId} video={video} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
