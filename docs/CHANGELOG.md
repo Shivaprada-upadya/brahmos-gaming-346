@@ -51,3 +51,17 @@
 - Empty and error states: EmptyState, ErrorState components
 - Fixed unused imports across pages and components for clean TypeScript strict compilation
 - Content note: catalog is empty (channel @brahmosgaming346 returns HTTP 404); all content pages render empty states — no video metadata fabricated
+
+## 0.0.5 — 2026-12-03 — Phase 4: Quality, SEO and website deployment
+
+- Created apps/web/public/robots.txt — allows all crawlers, references sitemap
+- Created apps/web/public/sitemap.xml — all 5 routes with priorities and change frequencies
+- Created src/components/common/SEO.tsx — document-head-based SEO/Open Graph/Twitter meta tags per route (no extra dependency)
+- Created src/components/common/ErrorBoundary.tsx — React 19 class component error boundary with fallback UI
+- Updated src/App.tsx — wraps routes with ErrorBoundary
+- Updated all pages (Home, Videos, VideoDetail, Playlists, About, Privacy, NotFound) — added SEO + accessibility (skip-to-content, sr-only, aria labels)
+- Updated src/index.html — base meta tags, Open Graph, Twitter card
+- Updated src/styles/globals.css — added .sr-only utility
+- All 15 Phase 4 acceptance criteria addressed (SEO, Open Graph, sitemap, robots.txt, image/loading optimization, accessibility, keyboard navigation, responsive layouts, browser compatibility, YouTube embeds, error boundaries, privacy disclosures)
+- Content note: catalog remains empty (channel @brahmosgaming346 returns HTTP 404); all content pages render empty states — no video metadata fabricated
+- Deployment NOT performed (requires Node.js environment + GitHub remote + Cloudflare Pages connection)

@@ -6,6 +6,7 @@ import { CHANNEL } from '@/constants';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
+import { SEO } from '@/components/common/SEO';
 
 export default function Videos() {
   const { catalog, loading = false, error } = useCatalog();
@@ -22,9 +23,22 @@ export default function Videos() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <SEO
+        title="Video Library"
+        description={`All verified videos from the ${CHANNEL.name} YouTube channel`}
+        pathname="/videos"
+      />
+      <a
+        href="#video-library"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-primary focus:rounded"
+      >
+        Skip to video library
+      </a>
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="font-display font-bold text-3xl text-text-primary mb-1">Video Library</h1>
+          <h1 id="video-library" className="font-display font-bold text-3xl text-text-primary mb-1">
+            Video Library
+          </h1>
           <p className="text-text-secondary">
             All verified videos from the {CHANNEL.name} YouTube channel
           </p>
@@ -43,6 +57,7 @@ export default function Videos() {
           <button
             onClick={() => setSortBy(sortBy === 'date' ? 'title' : 'date')}
             className="flex items-center gap-2 px-3 py-2.5 rounded-md bg-white/5 text-text-secondary text-sm font-medium hover:bg-white/10 hover:text-text-primary transition-colors"
+            aria-pressed={false}
           >
             <Sort className="w-4 h-4" />
             <span>{sortBy === 'date' ? 'Sort by date' : 'Sort by title'}</span>
@@ -52,7 +67,8 @@ export default function Videos() {
       </div>
 
       <div className="flex items-center gap-4 text-sm text-text-secondary mb-2">
-        <Clock className="w-4 h-4" /> <span>{sorted.length} video{sorted.length !== 1 ? 's' : ''}</span>
+        <Clock className="w-4 h-4" />
+        <span>{sorted.length} video{sorted.length !== 1 ? 's' : ''}</span>
       </div>
 
       {sorted.length === 0 ? (
@@ -65,7 +81,7 @@ export default function Videos() {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" aria-label="Videos grid">
           {sorted.map((video) => (
             <VideoCard key={video.videoId} video={video} />
           ))}

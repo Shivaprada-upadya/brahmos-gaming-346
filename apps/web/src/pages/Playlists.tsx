@@ -1,6 +1,6 @@
 import { CHANNEL } from '@/constants';
-import { VideoCard } from '@/components/video/VideoCard';
 import { EmptyState } from '@/components/common/EmptyState';
+import { SEO } from '@/components/common/SEO';
 
 export default function Playlists() {
   const playlists: Array<{
@@ -13,6 +13,11 @@ export default function Playlists() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      <SEO
+        title="Playlists"
+        description={`Browse public playlists from the ${CHANNEL.name} YouTube channel`}
+        pathname="/playlists"
+      />
       <div>
         <h1 className="font-display font-bold text-3xl text-text-primary mb-1">
           Playlists
@@ -28,7 +33,7 @@ export default function Playlists() {
           description="No public playlists are currently available from the Brahmos Gaming channel."
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Playlists grid">
           {playlists.map((playlist) => (
             <div
               key={playlist.playlistId}

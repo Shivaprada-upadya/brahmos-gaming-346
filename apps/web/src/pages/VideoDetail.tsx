@@ -2,14 +2,14 @@ import { useParams } from 'react-router-dom';
 import { useCatalog, getVideoById, getRelatedVideos } from '@/hooks/useCatalog';
 import { YouTubeEmbed } from '@/components/video/YouTubeEmbed';
 import { RelatedVideos } from '@/components/video/RelatedVideos';
-import { VideoCard } from '@/components/video/VideoCard';
-import { Share, ExternalLink, Clock, Youtube } from 'lucide-react';
-import { YOUTUBE, CHANNEL } from '@/constants';
+import { Share, ExternalLink, Youtube } from 'lucide-react';
+import { YOUTUBE } from '@/constants';
 import { formatRelativeDate } from '@/utils/date';
 import { Card } from '@/components/common/Card';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
+import { SEO } from '@/components/common/SEO';
 
 export default function VideoDetail() {
   const { videoId } = useParams<{ videoId: string }>();
@@ -35,8 +35,22 @@ export default function VideoDetail() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
+      <SEO
+        title={video.title}
+        description={video.description || `Watch ${video.title} by Brahmos Gaming`}
+        pathname={`/videos/${video.videoId}`}
+        type="video"
+        videoId={video.videoId}
+        image={video.thumbnail}
+      />
+      <a
+        href="#video-player"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-primary focus:rounded"
+      >
+        Skip to video player
+      </a>
       <Card className="p-0">
-        <div className="aspect-video bg-secondary rounded-t-xl overflow-hidden">
+        <div id="video-player" className="aspect-video bg-secondary rounded-t-xl overflow-hidden" aria-label="YouTube video player">
           <YouTubeEmbed videoId={video.videoId} />
         </div>
         <div className="p-6">
@@ -55,6 +69,7 @@ export default function VideoDetail() {
             <button
               onClick={handleShare}
               className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-white/5 text-text-secondary text-sm font-medium hover:bg-white/10 hover:text-text-primary transition-colors"
+              aria-label="Share video"
             >
               <Share className="w-4 h-4" /> Share
             </button>
@@ -63,6 +78,7 @@ export default function VideoDetail() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-white/10 text-text-secondary text-sm font-medium hover:bg-white/5 hover:text-text-primary transition-colors"
+              aria-label="Open on YouTube"
             >
               <ExternalLink className="w-4 h-4" /> Open on YouTube
             </a>
@@ -71,6 +87,7 @@ export default function VideoDetail() {
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-1.5 rounded-md bg-accent text-primary text-xs font-bold tracking-wider hover:bg-red-600 transition-colors"
+              aria-label="Subscribe on YouTube"
             >
               <Youtube className="w-3 h-3 fill-current" /> Subscribe
             </a>
@@ -86,7 +103,7 @@ export default function VideoDetail() {
         </div>
       </Card>
 
-      <RelatedVideos currentVideoId={video.videoId} videos={catalog.videos} />
+      {related.length > 0 && <RelatedVideos currentVideoId={video.videoId} videos={catalog.videos} />}
     </div>
   );
 }

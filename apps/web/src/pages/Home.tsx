@@ -8,6 +8,7 @@ import { cn } from '@/utils/cn';
 import { Spinner } from '@/components/common/Spinner';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
+import { SEO } from '@/components/common/SEO';
 
 export default function Home() {
   const { catalog, loading = false, error } = useCatalog();
@@ -29,9 +30,27 @@ export default function Home() {
 
   return (
     <div className="space-y-12">
-      <section className="relative overflow-hidden bg-secondary rounded-2xl p-8 md:p-12 mb-8">
+      <SEO
+        title="Home"
+        description="Discover and watch existing videos from the Brahmos Gaming YouTube channel. Your destination for gaming content, organized for you."
+        pathname="/"
+      />
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-primary focus:rounded"
+      >
+        Skip to main content
+      </a>
+      <section
+        id="main-content"
+        className="relative overflow-hidden bg-secondary rounded-2xl p-8 md:p-12 mb-8"
+        aria-labelledby="home-heading"
+      >
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-10 pointer-events-none" />
         <div className="relative z-10 max-w-2xl">
+          <h2 id="home-heading" className="sr-only">
+            Home
+          </h2>
           <span className="inline-block px-3 py-1 rounded-full bg-accent/10 text-accent text-xs font-bold tracking-wider uppercase mb-4">
             Brahmos Gaming
           </span>
@@ -61,7 +80,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-card border border-white/10 rounded-xl p-6">
+      <section className="bg-card border border-white/10 rounded-xl p-6" aria-label="Video search">
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary/50" />
           <input
@@ -76,6 +95,7 @@ export default function Home() {
           <button
             onClick={() => setSearchQuery('')}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary/50 hover:text-text-primary"
+            aria-label="Clear search"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -85,7 +105,7 @@ export default function Home() {
       </section>
 
       {filtered.length > 0 ? (
-        <section>
+        <section aria-label="Latest videos">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-text-primary font-medium text-lg">
               {searchQuery ? `Search results for "${searchQuery}"` : 'Latest videos'}

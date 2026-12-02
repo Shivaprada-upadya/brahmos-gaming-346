@@ -1,10 +1,16 @@
 import { CHANNEL, YOUTUBE } from '@/constants';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
+import { SEO } from '@/components/common/SEO';
 
 export default function About() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-8">
+      <SEO
+        title="About"
+        description="Learn about Brahmos Gaming, a fan platform to discover and watch existing videos from the Brahmos Gaming YouTube channel."
+        pathname="/about"
+      />
       <Card>
         <h1 className="font-display font-bold text-3xl text-text-primary mb-4">About Brahmos Gaming</h1>
         <p className="text-text-secondary text-lg leading-relaxed mb-6">
@@ -27,7 +33,6 @@ export default function About() {
         </p>
         <div className="flex gap-3">
           <Button
-            asChild
             variant="outline"
             onClick={() => window.open(YOUTUBE.channelUrl, '_blank')}
           >

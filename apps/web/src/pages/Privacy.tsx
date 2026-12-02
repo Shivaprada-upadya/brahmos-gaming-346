@@ -1,9 +1,15 @@
 import { CHANNEL } from '@/constants';
 import { Card } from '@/components/common/Card';
+import { SEO } from '@/components/common/SEO';
 
 export default function Privacy() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <SEO
+        title="Privacy Policy"
+        description="Privacy policy for Brahmos Gaming - YouTube embedded content, external services, analytics, cookies, and contact information."
+        pathname="/privacy"
+      />
       <h1 className="font-display font-bold text-3xl text-text-primary">Privacy Policy</h1>
       <Card>
         <h2 className="font-medium text-text-primary text-lg mb-2">1. YouTube Embedded Content</h2>
