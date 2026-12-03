@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node ../../scripts/sync-youtube-catalog.js",
     "build": "vite build",
+    "sync:youtube": "node ../../scripts/sync-youtube-catalog.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

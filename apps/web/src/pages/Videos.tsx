@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { useCatalog, searchVideos, sortVideos } from '@/hooks/useCatalog';
 import { VideoCard } from '@/components/video/VideoCard';
 import { Search, List, Clock } from 'lucide-react';
@@ -8,15 +8,24 @@ import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { SEO } from '@/components/common/SEO';
 
+const PAGE_SIZE = 12;
+
 export default function Videos() {
-  const { catalog, loading = false, error } = useCatalog();
+  const { loading = false, error } = useCatalog();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<'date' | 'title'>('date');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const filtered = useMemo(() => searchVideos(searchQuery), [searchQuery]);
   const sorted = useMemo(() => sortVideos(filtered, sortBy), [filtered, sortBy]);
 
-  const videos = catalog?.videos || [];
+  // Reset pagination whenever the result set changes (search / sort).
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchQuery, sortBy]);
+
+  const visible = sorted.slice(0, visibleCount);
+  const hasMore = visibleCount < sorted.length;
 
   if (loading) return <Spinner size="lg" />;
   if (error) return <ErrorState title="Failed to load videos" onRetry={() => window.location.reload()} />;
@@ -80,11 +89,26 @@ export default function Videos() {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" aria-label="Videos grid">
-          {sorted.map((video) => (
-            <VideoCard key={video.videoId} video={video} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" aria-label="Videos grid">
+            {visible.map((video) => (
+              <VideoCard key={video.videoId} video={video} />
+            ))}
+          </div>
+          {hasMore && (
+            <div className="flex flex-col items-center gap-2 pt-2">
+              <button
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="px-6 py-3 rounded-lg bg-accent text-primary font-semibold hover:opacity-90 transition-opacity"
+              >
+                Load more videos
+              </button>
+              <span className="text-xs text-text-secondary">
+                Showing {visible.length} of {sorted.length}
+              </span>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

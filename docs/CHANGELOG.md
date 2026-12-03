@@ -78,3 +78,26 @@
   - git diff --check: PASSED
 - Content note: catalog remains empty; all content pages render empty states — no video metadata fabricated
 - Deployment NOT performed (requires GitHub remote + Cloudflare Pages connection)
+
+## 0.0.6 — 2026-12-03 — Phase 5: Complete YouTube catalog retrieval
+
+- Root cause of 15-video limit: catalog was built from the YouTube Atom/RSS feed,
+  which YouTube caps at 15 entries. The UI had no 15-cap (rendered the full array).
+- Added `scripts/sync-youtube-catalog.js`: build-time YouTube Data API v3 sync.
+  - Resolves uploads playlist via `channels.list`, paginates `playlistItems.list`
+    to completion, batches `videos.list` metadata (50/call).
+  - Excludes private/unlisted/deleted/unavailable/invalid; dedupes by videoId;
+    sorts newest-first; validates entries; prints sync summary.
+  - Fails safe: missing key / network / quota errors preserve existing catalog
+    and exit 0 so production builds never break. API key never written to catalog.
+- Added `.env.example` (documents `YOUTUBE_API_KEY`); `.gitignore` ignores
+  `.env.*` but keeps `.env.example`.
+- Wired `prebuild` (sync) into `apps/web` build; added root `sync:youtube` and
+  `validate:catalog` scripts.
+- `Videos.tsx`: added Load More pagination (12/page), resets on search/sort,
+  "Showing X of Y"; removed any implicit full-render assumption; no 15 limit.
+- Verification: sync fallback OK (15 preserved), catalog validation OK, lint 0
+  errors, tests 10/10, production build OK. `typecheck` has 24 pre-existing
+  errors on clean HEAD (not introduced by this change).
+- Status: complete catalog retrieval BLOCKED on `YOUTUBE_API_KEY` (not set).
+  Pipeline is ready and falls back safely until the key is configured.

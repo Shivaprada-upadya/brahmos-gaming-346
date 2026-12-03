@@ -150,3 +150,68 @@ Phase 5 — Android application (DO NOT START until website is built, tested, de
 
 - Commit hash: bd9835b (Phase 4)
 - Push status: N/A (no GitHub remote configured)
+
+---
+
+## Phase 5 — Complete YouTube catalog retrieval (IN PROGRESS — pending API key)
+
+### Objective
+
+Display ALL public channel videos (old, recent, future), removing the 15-video
+limitation. Retrieve the complete catalog via YouTube Data API v3 at build time.
+
+### Root cause of the 15-video limitation (confirmed)
+
+1. **Data source:** `apps/web/src/data/catalog.json` was generated from the
+   YouTube **Atom/RSS feed** (`feeds/videos.xml?channel_id=...`). That feed is
+   capped by YouTube at **15 entries** (verified live: exactly 15 `<entry>`
+   nodes). Only 15 videos ever entered the catalog (`_meta.source =
+   "youtube-atom-feed"`).
+2. **UI is NOT the cap:** `apps/web/src/pages/Videos.tsx` rendered
+   `sorted.map(...)` over the entire array with no slice/limit. The homepage
+   `LatestVideos` intentionally slices to 6 as a "latest" preview (not the
+   library). So the bottleneck is purely the data source.
+
+### Implemented
+
+- `scripts/sync-youtube-catalog.js` — Node build-time sync using YouTube Data
+  API v3:
+  - `channels.list` → resolve uploads playlist id from channel id
+    `UCeFRX2ACldJRkNuqKImNbIw`.
+  - `playlistItems.list` → paginate with `nextPageToken` until ALL pages read.
+  - `videos.list` → batched metadata (50 ids/call), parts snippet/contentDetails/status.
+  - Excludes private/unlisted/deleted/unavailable/invalid videos.
+  - Deduplicates by videoId, sorts newest-first.
+  - Validates every entry before writing; preserves existing catalog on any
+    failure (missing key, network error, quota) and exits 0 so builds never break.
+  - Prints a sync summary (discovered / valid / new / updated / skipped).
+  - API key read from `YOUTUBE_API_KEY` env only — never written to catalog.
+- `.env.example` — documents `YOUTUBE_API_KEY` (+ optional `YOUTUBE_CHANNEL_ID`).
+- `.gitignore` — ignore `.env.*` but keep `.env.example`.
+- `apps/web/package.json` — `prebuild` runs the sync before `vite build`; added
+  `sync:youtube` script.
+- Root `package.json` — added `sync:youtube` and `validate:catalog` scripts.
+- `apps/web/src/pages/Videos.tsx` — added **Load More** pagination (12/page),
+  resets on search/sort change, shows "Showing X of Y"; no hardcoded 15 limit.
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `node scripts/sync-youtube-catalog.js` (no key) | ✅ SKIPPED safely, preserved 15-video catalog, exit 0 |
+| `node scripts/validate-video-catalog.js` | ✅ Passed (15 videos) |
+| `npm run lint` | ✅ 0 errors (5 pre-existing warnings) |
+| `npm run test` | ✅ 10/10 tests pass |
+| `npm run build` (with prebuild sync) | ✅ Built (fallback path), 319.90 kB JS |
+| `npm run typecheck` | ⚠️ 24 PRE-EXISTING errors on clean HEAD (not introduced here) |
+
+### Blocked on
+
+- **`YOUTUBE_API_KEY` is not set.** Per the mandatory rule, synchronization
+  cannot be executed without it. The full pipeline is ready and falls back
+  safely. Exact Google Cloud Console steps are in `docs/YOUTUBE_INTEGRATION.md`.
+
+### Git
+
+- Commit hash: (pending)
+- Push status: (pending)
