@@ -332,8 +332,8 @@ Phase 1 design system and the real 111-video catalog. No catalog/sync changes.
 
 ### Git
 
-- Commit hash: (pending)
-- Push status: (pending)
+- Commit hash: e7361ef ("feat: redesign premium gaming homepage")
+- Push status: ✅ Pushed to origin/master (local == remote)
 
 ### Fix — Tailwind accent utility compilation
 
