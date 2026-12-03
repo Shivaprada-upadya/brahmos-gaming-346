@@ -128,3 +128,19 @@
 - Fix: moved hover/active styles to explicit CSS using `theme()` in
   `globals.css`; appearance unchanged. Verified dev CSS compiles (200) and build
   passes. `catalog.json` untouched.
+
+## 0.0.9 — 2026-12-03 — Phase 7: Premium homepage redesign
+
+- Rebuilt homepage into a cinematic gaming landing page using the Phase 1 design
+  system and the real 111-video catalog (no catalog/sync changes).
+- Sections: Hero (CSS-only cinematic bg, Watch Videos + Explore Shorts CTAs),
+  Featured (newest 4), Latest uploads (newest 8), Shorts preview (9:16 cards,
+  confirmed `#shorts` only, honest empty state), Live preview (honest empty state,
+  no fake LIVE badge), Brand intro, Final CTA (YouTube subscribe).
+- New components: `common/SectionHeading`, `video/ShortsCard`, `home/ShortsPreview`,
+  `home/LivePreview`, `home/BrandIntro`, `home/FinalCTA`. Reused VideoCard,
+  EmptyState, Spinner, SEO, useCatalog. Rewrote Hero/FeaturedVideos/LatestVideos/Home.
+- A11y/perf: single h1, section h2s, alt text, lazy thumbnails, skip link,
+  reduced-motion, CSS backgrounds, no new deps.
+- Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
+  dev home/CSS 200. 4 pre-existing hook-deps warnings remain.

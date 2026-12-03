@@ -276,6 +276,65 @@ without touching catalog data, sync logic, or the homepage content.
 - Commit hash: (pending)
 - Push status: (pending)
 
+---
+
+## Phase 7 — Premium homepage redesign (COMPLETE)
+
+### Objective
+
+Rebuild the homepage into a cinematic, premium gaming landing page using the
+Phase 1 design system and the real 111-video catalog. No catalog/sync changes.
+
+### Sections implemented
+
+- **Hero** — CSS-only cinematic background (radial glow + faint grid + gradient),
+  brand badge, bold headline, supporting copy, CTAs **Watch Videos** (`/videos`)
+  and **Explore Shorts** (`/shorts`). No stock images, no fabricated stats.
+- **Featured** — deterministic newest-4 from catalog, real thumbnails, "Watch all".
+- **Latest uploads** — newest-8 sorted by `publishedAt`, "View all videos".
+- **Shorts preview** — 9:16 vertical `ShortsCard`; surfaces only **confirmed**
+  Shorts (`#shorts` in title/description — not duration-only), honest empty state,
+  "Explore Shorts" → `/shorts`.
+- **Live preview** — honest "No live streams right now" empty state (no fabricated
+  LIVE badge), links to `/live`.
+- **Brand intro** — authentic About copy + CTA to `/about`.
+- **Final CTA** — YouTube subscribe + browse, closing panel.
+
+### Components
+
+- New: `common/SectionHeading`, `video/ShortsCard`, `home/ShortsPreview`,
+  `home/LivePreview`, `home/BrandIntro`, `home/FinalCTA`.
+- Reused: `VideoCard`, `EmptyState`, `Spinner`, `SEO`, `useCatalog`, constants.
+- Rewrote: `Hero`, `FeaturedVideos`, `LatestVideos`, `Home`, `home/index.ts`.
+- `LibraryPreview` left in place (unused, not deleted).
+
+### Accessibility & performance
+
+- Semantic headings (single h1 in hero), section h2s, alt text, lazy thumbnails,
+  skip link, visible focus, reduced-motion via globals, CSS-only backgrounds
+  (no large images), no new dependencies.
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run test` | ✅ 10/10 |
+| `npm run validate:catalog` | ✅ 111 videos |
+| `npm run build` | ✅ success |
+| `npm run dev` | ✅ home 200, CSS 200 (no error) |
+| `git diff --check` | ✅ clean |
+
+### Remaining pre-existing issues
+
+- 4 ESLint `react-hooks/exhaustive-deps` warnings (`useSearch.ts`, `SEO.tsx`).
+
+### Git
+
+- Commit hash: (pending)
+- Push status: (pending)
+
 ### Fix — Tailwind accent utility compilation
 
 - **Root cause:** `@apply hover:bg-accent-hover` / `hover:shadow-accent` inside
