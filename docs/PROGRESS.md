@@ -218,5 +218,6 @@ limitation. Retrieve the complete catalog via YouTube Data API v3 at build time.
 
 ### Git
 
-- Commit hash: (pending)
-- Push status: (pending)
+- Commit hash: f1bfcff ("feat: sync complete 111-video YouTube catalog")
+- Push status: ✅ Pushed to origin/master (local == remote)
+- Production: https://brahmos-gaming-346.pages.dev/ — deployed bundle verified to contain 111 videos
