@@ -1,30 +1,67 @@
-/* globals.css */
+/* globals.css — Brahmos Gaming design system */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
+
   body {
-    @apply bg-primary text-text-primary;
+    @apply bg-primary text-text-primary antialiased;
     font-family: var(--font-body);
     margin: 0;
     min-height: 100vh;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
   * {
     box-sizing: border-box;
+  }
+
+  /* Accessible focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid theme('colors.accent');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
 @layer components {
   .container {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
     padding: 0 1rem;
   }
+
   .sr-only {
     position: absolute;
     width: 1px;
@@ -35,5 +72,32 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+
+  /* Reusable section heading */
+  .section-heading {
+    @apply font-display font-bold text-text-primary text-xl md:text-2xl tracking-tight;
+  }
+
+  /* Primary / secondary button base */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md text-sm font-semibold
+      transition-all duration-200 ease-smooth select-none;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-primary px-5 py-2.5 hover:bg-accent-hover
+      hover:shadow-accent active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply btn border border-line-strong text-text-primary px-5 py-2.5
+      hover:bg-white/5 hover:border-white/25 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-text-secondary px-3 py-2 hover:text-text-primary hover:bg-white/5;
+  }
+
+  /* Card surface */
+  .surface {
+    @apply bg-card border border-line rounded-lg shadow-card;
   }
 }

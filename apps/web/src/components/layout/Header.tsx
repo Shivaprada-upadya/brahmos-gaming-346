@@ -1,122 +1,139 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useIsMobile } from '@/hooks/useMediaQuery';
-import { ROUTES } from '@/constants';
-import { Menu, X, Youtube } from 'lucide-react';
+import { ROUTES, YOUTUBE } from '@/constants';
+import { cn } from '@/utils/cn';
+import { Menu, X, Youtube, Search } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { label: 'Home', to: ROUTES.home },
+  { label: 'Videos', to: ROUTES.videos },
+  { label: 'Shorts', to: ROUTES.shorts },
+  { label: 'Live', to: ROUTES.live },
+  { label: 'About', to: ROUTES.about },
+];
 
 export default function Header() {
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const isMobile = useIsMobile();
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) =>
+    path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
+
+  // Close the drawer on route change + lock body scroll while open.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-secondary/95 backdrop-blur border-b border-white/5">
-      <div className="container flex items-center justify-between px-4 py-3">
+    <header className="sticky top-0 z-50 bg-primary/80 backdrop-blur-xl border-b border-line">
+      <div className="container flex items-center justify-between px-4 h-16">
         <Link
           to={ROUTES.home}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2.5 shrink-0"
           onClick={() => setIsMenuOpen(false)}
+          aria-label="Brahmos Gaming — home"
         >
-          <div className={`w-8 h-8 rounded-lg flex items-center justify-center bg-accent text-primary font-display font-bold text-xs tracking-tighter`}>
+          <span className="w-9 h-9 rounded-lg flex items-center justify-center bg-accent text-primary font-display font-extrabold text-sm tracking-tighter shadow-accent">
             BG
-          </div>
-          <span className="font-display font-bold text-lg tracking-tight">
-            Brahmos Gaming
+          </span>
+          <span className="font-display font-bold text-lg tracking-tight hidden xs:inline sm:inline">
+            Brahmos<span className="text-accent">.</span>
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6">
-          {[
-            { label: 'Home', to: ROUTES.home },
-            { label: 'Videos', to: ROUTES.videos },
-            { label: 'Playlists', to: ROUTES.playlists },
-            { label: 'About', to: ROUTES.about },
-            { label: 'Privacy', to: ROUTES.privacy },
-          ].map((item) => (
+        <nav className="hidden md:flex items-center gap-1" aria-label="Primary">
+          {NAV_ITEMS.map((item) => (
             <Link
               key={item.to}
               to={item.to}
+              aria-current={isActive(item.to) ? 'page' : undefined}
               className={cn(
-                'text-sm font-medium transition-colors',
+                'relative px-3 py-2 text-sm font-medium transition-colors rounded-md',
                 isActive(item.to)
-                  ? 'text-accent'
-                  : 'text-text-secondary hover:text-text-primary',
+                  ? 'text-text-primary'
+                  : 'text-text-secondary hover:text-text-primary hover:bg-white/5',
               )}
             >
               {item.label}
+              {isActive(item.to) && (
+                <span className="absolute left-3 right-3 -bottom-px h-0.5 rounded-full bg-accent" />
+              )}
             </Link>
           ))}
-          <Link
-            to={YOUTUBE.channelUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
-          >
-            <Youtube className="w-4 h-4" /> <span>YouTube</span>
-          </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <button
-            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-md bg-accent text-primary text-xs font-bold tracking-wider hover:bg-red-600 transition-colors"
-            onClick={() => window.open(YOUTUBE.subscribeUrl, '_blank')}
+        <div className="flex items-center gap-2">
+          <Link
+            to={ROUTES.videos}
+            className="hidden md:inline-flex btn-ghost p-2"
+            aria-label="Search videos"
           >
-            <Youtube className="w-3 h-3 fill-current" /> Subscribe
-          </button>
+            <Search className="w-5 h-5" />
+          </Link>
+          <a
+            href={YOUTUBE.subscribeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden md:inline-flex btn-primary text-xs px-4 py-2"
+          >
+            <Youtube className="w-4 h-4" /> Subscribe
+          </a>
           <button
-            className="md:hidden p-1.5 text-text-secondary hover:text-text-primary"
+            className="md:hidden p-2 text-text-secondary hover:text-text-primary rounded-md"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-label="Open menu"
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
           >
-            <Menu className="w-5 h-5" />
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
+      {/* Mobile drawer */}
       {isMobile && isMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-40 bg-secondary/90 backdrop-blur">
-          <div className="absolute top-0 right-0 p-4">
-            <button
-              className="p-1.5 text-text-secondary hover:text-text-primary"
-              onClick={() => setIsMenuOpen(false)}
-              aria-label="Close menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-          <nav className="p-6 space-y-3">
-            {[
-              { label: 'Home', to: ROUTES.home },
-              { label: 'Videos', to: ROUTES.videos },
-              { label: 'Playlists', to: ROUTES.playlists },
-              { label: 'About', to: ROUTES.about },
-              { label: 'Privacy', to: ROUTES.privacy },
-            ].map((item) => (
+        <div
+          id="mobile-menu"
+          className="md:hidden fixed inset-0 top-16 z-40 bg-primary/95 backdrop-blur-xl animate-in fade-in"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation"
+        >
+          <nav className="p-4 space-y-1.5" aria-label="Mobile">
+            {NAV_ITEMS.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 onClick={() => setIsMenuOpen(false)}
+                aria-current={isActive(item.to) ? 'page' : undefined}
                 className={cn(
-                  'block px-3 py-2 rounded-md text-sm font-medium transition-colors',
+                  'flex items-center justify-between px-4 py-3.5 rounded-lg text-base font-medium transition-colors',
                   isActive(item.to)
-                    ? 'bg-accent text-primary'
+                    ? 'bg-accent-soft text-text-primary'
                     : 'text-text-secondary hover:text-text-primary hover:bg-white/5',
                 )}
               >
                 {item.label}
+                {isActive(item.to) && <span className="w-2 h-2 rounded-full bg-accent" />}
               </Link>
             ))}
-            <button
-              onClick={() => {
-                window.open(YOUTUBE.subscribeUrl, '_blank');
-                setIsMenuOpen(false);
-              }}
-              className="w-full px-3 py-2 rounded-md bg-accent text-primary text-sm font-bold tracking-wider text-center"
+            <a
+              href={YOUTUBE.subscribeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary w-full mt-3 py-3"
             >
-              Subscribe on YouTube
-            </button>
+              <Youtube className="w-4 h-4" /> Subscribe on YouTube
+            </a>
           </nav>
         </div>
       )}

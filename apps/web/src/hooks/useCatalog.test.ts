@@ -3,8 +3,8 @@ import { sortVideos, searchVideos } from '@/hooks/useCatalog';
 
 describe('Catalog utilities', () => {
   const videos = [
-    { videoId: 'a', title: 'Zebra', description: 'desc a', publishedAt: '2026-01-01T00:00:00Z', thumbnail: '', playlistIds: [], visibility: 'public' },
-    { videoId: 'b', title: 'Alpha', description: 'desc b', publishedAt: '2026-06-01T00:00:00Z', thumbnail: '', playlistIds: [], visibility: 'public' },
+    { videoId: 'a', title: 'Zebra', description: 'desc a', publishedAt: '2026-01-01T00:00:00Z', thumbnail: '', playlistIds: [], visibility: 'public' as const },
+    { videoId: 'b', title: 'Alpha', description: 'desc b', publishedAt: '2026-06-01T00:00:00Z', thumbnail: '', playlistIds: [], visibility: 'public' as const },
   ];
 
   describe('sortVideos', () => {

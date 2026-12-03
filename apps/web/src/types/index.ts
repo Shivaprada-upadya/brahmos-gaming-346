@@ -1,1 +1,1 @@
-export { Video, Playlist, Channel, Catalog, SortBy, Visibility } from '@shared/types';
+export type { Video, Playlist, Channel, Catalog, SortBy, Visibility } from '@shared/types';

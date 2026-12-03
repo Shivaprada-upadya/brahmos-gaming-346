@@ -3,6 +3,8 @@ import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import Home from '@/pages/Home';
 import Videos from '@/pages/Videos';
 import VideoDetail from '@/pages/VideoDetail';
+import Shorts from '@/pages/Shorts';
+import Live from '@/pages/Live';
 import Playlists from '@/pages/Playlists';
 import About from '@/pages/About';
 import Privacy from '@/pages/Privacy';
@@ -18,6 +20,8 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/videos" element={<Videos />} />
             <Route path="/videos/:videoId" element={<VideoDetail />} />
+            <Route path="/shorts" element={<Shorts />} />
+            <Route path="/live" element={<Live />} />
             <Route path="/playlists" element={<Playlists />} />
             <Route path="/about" element={<About />} />
             <Route path="/privacy" element={<Privacy />} />

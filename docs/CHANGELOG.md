@@ -104,3 +104,18 @@
   (456.25 kB JS). `typecheck` has 24 pre-existing errors on clean HEAD.
 - Deployment: Cloudflare Pages Git deployment (build command `npm run build`,
   publish directory `apps/web/dist`).
+
+## 0.0.7 — 2026-12-03 — Phase 6: Premium design system & navigation foundation
+
+- New design system in `tailwind.config.ts` (cinematic dark palette, electric-red
+  accent, display type scale, radii, shadows, hero-glow/grid backgrounds) and
+  `globals.css` (focus ring, reduced-motion, `.btn-*`, `.surface`, `.section-heading`).
+- Rebuilt Header (desktop nav Home/Videos/Shorts/Live/About + active indicator,
+  accessible mobile drawer) and Footer to match the premium identity.
+- Layout now renders Header + main + Footer (nav previously not visible).
+- Added `/shorts` and `/live` routes with honest EmptyState stubs (full build in
+  Phase 5/6). No fake content.
+- Foundation fixes: barrel default re-exports, `export type`, catalog typed from
+  shared `Catalog`, `Spinner` cn import, test literal types, base URL corrected.
+- Verification: typecheck 0 errors (fixed 24 pre-existing), lint 0 errors, tests
+  10/10, build OK, dev server 200. 4 pre-existing hook-deps warnings remain.

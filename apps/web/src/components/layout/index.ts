@@ -1,5 +1,3 @@
-import { Header } from './Header';
-import { Footer } from './Footer';
-import { Layout } from './Layout';
-
-export { Header, Footer, Layout };
+export { default as Header } from './Header';
+export { default as Footer } from './Footer';
+export { default as Layout } from './Layout';

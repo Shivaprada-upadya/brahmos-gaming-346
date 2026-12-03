@@ -221,3 +221,57 @@ limitation. Retrieve the complete catalog via YouTube Data API v3 at build time.
 - Commit hash: f1bfcff ("feat: sync complete 111-video YouTube catalog")
 - Push status: ✅ Pushed to origin/master (local == remote)
 - Production: https://brahmos-gaming-346.pages.dev/ — deployed bundle verified to contain 111 videos
+
+---
+
+## Phase 6 — Premium design system & navigation foundation (COMPLETE)
+
+### Objective
+
+Establish a premium Brahmos Gaming design system and site-wide navigation
+without touching catalog data, sync logic, or the homepage content.
+
+### Implemented
+
+- **Design tokens** (`tailwind.config.ts`): cinematic dark palette (deep black
+  `#07080C`, charcoal surfaces, electric-red accent `#E63946` with hover/soft
+  variants), display/title font sizes, radius scale, card/accent shadows,
+  hero-glow + faint-grid backgrounds, smooth easing.
+- **Global styles** (`globals.css`): base layer, font vars, `:focus-visible`
+  accent ring, `prefers-reduced-motion` overrides, reusable `.btn-primary/
+  .btn-secondary/.btn-ghost`, `.surface`, `.section-heading`, `.container`.
+- **Header** (`Header.tsx`): rebuilt — brand mark, desktop nav (Home, Videos,
+  Shorts, Live, About) with active underline indicator, search + subscribe,
+  accessible mobile drawer (scroll-lock, Escape/route-close, aria-expanded/
+  controls, role=dialog). Fixed missing `cn`/`YOUTUBE` imports.
+- **Footer** (`Footer.tsx`): rebuilt to match identity — brand, platform links
+  (incl. Shorts/Live), channel links, copyright, safe `rel=noopener`.
+- **Layout** (`Layout.tsx`): now renders Header + main + Footer (previously
+  rendered children only, so nav was not visible).
+- **Routing**: added `/shorts` and `/live` routes with honest EmptyState stubs
+  (no fake content) to be fully built in Phase 5/6.
+- **Foundation fixes**: corrected barrel files (`layout/index.ts`,
+  `home/index.ts`) to default re-exports; `types/index.ts` → `export type`;
+  `catalog.ts` derives from shared `Catalog` type; `Spinner.tsx` imports `cn`;
+  test `visibility` literals typed `as const`; SEO/index.html base URL corrected
+  to `brahmos-gaming-346.pages.dev`.
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors (was 24 pre-existing — all fixed) |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings in useSearch/SEO) |
+| `npm run test` | ✅ 10/10 pass |
+| `npm run build` | ✅ Built (CSS 20.43 kB, JS 456.25 kB) |
+| `npm run dev` | ✅ Serves 200 at :5173 |
+
+### Remaining pre-existing issues (not Phase 1)
+
+- 4 ESLint `react-hooks/exhaustive-deps` warnings in `useSearch.ts` and
+  `SEO.tsx` (behaviour unchanged).
+
+### Git
+
+- Commit hash: (pending)
+- Push status: (pending)

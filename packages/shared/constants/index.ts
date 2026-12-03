@@ -18,6 +18,8 @@ export const ROUTES = {
   home: '/',
   videos: '/videos',
   video: '/videos/:videoId',
+  shorts: '/shorts',
+  live: '/live',
   playlists: '/playlists',
   about: '/about',
   privacy: '/privacy',

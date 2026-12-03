@@ -17,7 +17,7 @@ export function SEO({
   type = 'website',
   videoId,
 }: SEOProps) {
-  const baseUrl = 'https://brahmos-gaming.pages.dev';
+  const baseUrl = 'https://brahmos-gaming-346.pages.dev';
   const url = `${baseUrl}${pathname}`;
   const ogImage = image || `${baseUrl}/og-default.png`;
 
