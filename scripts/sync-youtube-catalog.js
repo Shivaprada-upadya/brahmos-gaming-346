@@ -28,6 +28,39 @@
 const fs = require('fs');
 const path = require('path');
 
+/**
+ * Minimal .env loader (dependency-free).
+ * Loads KEY=VALUE lines from the repo-root .env into process.env ONLY when the
+ * variable is not already set (so Cloudflare/CI-provided env vars win).
+ * The .env file is gitignored and its values are never printed or written out.
+ */
+function loadDotEnv() {
+  const envPath = path.resolve(__dirname, '../.env');
+  let raw;
+  try {
+    raw = fs.readFileSync(envPath, 'utf8');
+  } catch {
+    return; // no .env file — rely on the ambient environment
+  }
+  for (const line of raw.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eq = trimmed.indexOf('=');
+    if (eq === -1) continue;
+    const key = trimmed.slice(0, eq).trim();
+    let val = trimmed.slice(eq + 1).trim();
+    if (
+      (val.startsWith('"') && val.endsWith('"')) ||
+      (val.startsWith("'") && val.endsWith("'"))
+    ) {
+      val = val.slice(1, -1);
+    }
+    if (key && process.env[key] === undefined) process.env[key] = val;
+  }
+}
+
+loadDotEnv();
+
 const API_KEY = process.env.YOUTUBE_API_KEY || '';
 const CHANNEL_ID = process.env.YOUTUBE_CHANNEL_ID || 'UCeFRX2ACldJRkNuqKImNbIw';
 const CATALOG_PATH = path.resolve(__dirname, '../apps/web/src/data/catalog.json');

@@ -79,7 +79,7 @@
 - Content note: catalog remains empty; all content pages render empty states — no video metadata fabricated
 - Deployment NOT performed (requires GitHub remote + Cloudflare Pages connection)
 
-## 0.0.6 — 2026-12-03 — Phase 5: Complete YouTube catalog retrieval
+## 0.0.6 — 2026-12-03 — Phase 5: Complete YouTube catalog retrieval (111 videos)
 
 - Root cause of 15-video limit: catalog was built from the YouTube Atom/RSS feed,
   which YouTube caps at 15 entries. The UI had no 15-cap (rendered the full array).
@@ -90,14 +90,17 @@
     sorts newest-first; validates entries; prints sync summary.
   - Fails safe: missing key / network / quota errors preserve existing catalog
     and exit 0 so production builds never break. API key never written to catalog.
+  - Dependency-free `.env` loader so local builds pick up `YOUTUBE_API_KEY`
+    (Cloudflare/CI env vars still take precedence).
+- **Retrieved 111/111 public videos** across 3 uploads-playlist pages
+  (0 unavailable/invalid skipped). `catalog.json` `_meta.source = youtube-data-api-v3`.
 - Added `.env.example` (documents `YOUTUBE_API_KEY`); `.gitignore` ignores
-  `.env.*` but keeps `.env.example`.
+  `.env.*` but keeps `.env.example`. No real key is committed.
 - Wired `prebuild` (sync) into `apps/web` build; added root `sync:youtube` and
   `validate:catalog` scripts.
 - `Videos.tsx`: added Load More pagination (12/page), resets on search/sort,
-  "Showing X of Y"; removed any implicit full-render assumption; no 15 limit.
-- Verification: sync fallback OK (15 preserved), catalog validation OK, lint 0
-  errors, tests 10/10, production build OK. `typecheck` has 24 pre-existing
-  errors on clean HEAD (not introduced by this change).
-- Status: complete catalog retrieval BLOCKED on `YOUTUBE_API_KEY` (not set).
-  Pipeline is ready and falls back safely until the key is configured.
+  "Showing X of Y"; no 15 limit.
+- Verification: catalog validation OK (111), lint 0 errors, tests 10/10, build OK
+  (456.25 kB JS). `typecheck` has 24 pre-existing errors on clean HEAD.
+- Deployment: Cloudflare Pages Git deployment (build command `npm run build`,
+  publish directory `apps/web/dist`).

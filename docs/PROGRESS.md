@@ -153,7 +153,7 @@ Phase 5 — Android application (DO NOT START until website is built, tested, de
 
 ---
 
-## Phase 5 — Complete YouTube catalog retrieval (IN PROGRESS — pending API key)
+## Phase 5 — Complete YouTube catalog retrieval (COMPLETE — 111 videos retrieved)
 
 ### Objective
 
@@ -198,18 +198,23 @@ limitation. Retrieve the complete catalog via YouTube Data API v3 at build time.
 
 | Check | Result |
 |-------|--------|
-| `node scripts/sync-youtube-catalog.js` (no key) | ✅ SKIPPED safely, preserved 15-video catalog, exit 0 |
-| `node scripts/validate-video-catalog.js` | ✅ Passed (15 videos) |
-| `npm run lint` | ✅ 0 errors (5 pre-existing warnings) |
+| `node scripts/sync-youtube-catalog.js` (with key) | ✅ Retrieved 111/111 valid videos across 3 playlist pages |
+| `node scripts/validate-video-catalog.js` | ✅ Passed (111 videos, 111 unique ids) |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
 | `npm run test` | ✅ 10/10 tests pass |
-| `npm run build` (with prebuild sync) | ✅ Built (fallback path), 319.90 kB JS |
+| `npm run build` (with prebuild sync) | ✅ Built, 456.25 kB JS (111 videos) |
 | `npm run typecheck` | ⚠️ 24 PRE-EXISTING errors on clean HEAD (not introduced here) |
 
-### Blocked on
+### Result
 
-- **`YOUTUBE_API_KEY` is not set.** Per the mandatory rule, synchronization
-  cannot be executed without it. The full pipeline is ready and falls back
-  safely. Exact Google Cloud Console steps are in `docs/YOUTUBE_INTEGRATION.md`.
+- **111 public videos** retrieved from the uploads playlist
+  (`UUeFRX2ACldJRkNuqKImNbIw`) across **3 pages** via YouTube Data API v3.
+- 111 discovered = 111 valid = 111 unique; 0 unavailable/invalid skipped.
+- `catalog.json` `_meta.source = "youtube-data-api-v3"`.
+- Local `.env` loading added to the sync script (dependency-free); Cloudflare
+  Pages uses its own `YOUTUBE_API_KEY` environment variable.
+- Build-time sync preserves the existing catalog when the key is unavailable
+  (never downgrades to the old 15-video fallback).
 
 ### Git
 

@@ -141,7 +141,22 @@ Unavailable, deleted, or private videos are excluded.
 
 ## Current status
 
-Complete retrieval is **blocked on `YOUTUBE_API_KEY`** (not currently set). The
-pipeline is implemented and verified to fall back safely. Once the key is
-configured in Cloudflare Pages, every production build regenerates the full
-catalog automatically.
+**Complete.** All **111 public videos** have been retrieved via YouTube Data API v3
+(3 uploads-playlist pages, 111 discovered = 111 valid, 0 skipped) and written to
+`apps/web/src/data/catalog.json` (`_meta.source = "youtube-data-api-v3"`).
+
+- Local builds load `YOUTUBE_API_KEY` from the gitignored `.env` (dependency-free
+  loader in the sync script).
+- Cloudflare Pages uses its own `YOUTUBE_API_KEY` environment variable; each
+  production build regenerates the full catalog via `prebuild`.
+- If the key is unavailable, the sync preserves the existing catalog and the build
+  still succeeds (it never downgrades to the old 15-video fallback).
+
+### Production deployment (Cloudflare Pages, Git)
+
+1. Push to `master` (Cloudflare Pages is connected to the GitHub repo).
+2. Cloudflare runs the build command `npm run build` → `prebuild` sync →
+   `vite build`, publish directory `apps/web/dist`.
+3. Build logs show the sync summary (expect 111 valid videos).
+4. Verify at https://brahmos-gaming-346.pages.dev/videos (Load More reveals older
+   videos; newest first; search and filters preserved).
