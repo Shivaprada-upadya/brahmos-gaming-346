@@ -275,3 +275,25 @@ without touching catalog data, sync logic, or the homepage content.
 
 - Commit hash: (pending)
 - Push status: (pending)
+
+### Fix — Tailwind accent utility compilation
+
+- **Root cause:** `@apply hover:bg-accent-hover` / `hover:shadow-accent` inside
+  `@layer components` is not reliably resolved by Tailwind's `@apply` in the
+  PostCSS dev pipeline when the utility uses a variant + custom hyphenated
+  color/shadow key (`accent-hover`, `accent`). Production `vite build` tolerated
+  it, but `vite dev` raised
+  `The hover:bg-accent-hover class does not exist`.
+- **Fix:** kept the `.btn-primary` / `.btn-secondary` / `.btn-ghost` classes but
+  moved hover/active styles out of `@apply` into explicit CSS using
+  `theme('colors.accent-hover')` and `theme('boxShadow.accent')`. Visual
+  appearance is unchanged (same red hover, same accent glow, same active scale).
+- Verified dev server compiles CSS (200, no error) and the compiled bundle
+  contains the `#F04A56` hover rule.
+- Checks: typecheck 0, lint 0 errors, tests 10/10, build OK, `git diff --check`
+  clean. `catalog.json` untouched (reverted timestamp-only sync change).
+
+### Git
+
+- Commit hash: (pending)
+- Push status: (pending)

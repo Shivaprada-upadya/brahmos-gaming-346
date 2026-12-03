@@ -119,3 +119,12 @@
   shared `Catalog`, `Spinner` cn import, test literal types, base URL corrected.
 - Verification: typecheck 0 errors (fixed 24 pre-existing), lint 0 errors, tests
   10/10, build OK, dev server 200. 4 pre-existing hook-deps warnings remain.
+
+## 0.0.8 — 2026-12-03 — Fix: Tailwind accent utility compilation
+
+- Fixed dev-server CSS error `The hover:bg-accent-hover class does not exist`.
+- Root cause: `@apply` with variant + custom hyphenated color/shadow keys inside
+  `@layer components` is not resolved reliably by the PostCSS dev pipeline.
+- Fix: moved hover/active styles to explicit CSS using `theme()` in
+  `globals.css`; appearance unchanged. Verified dev CSS compiles (200) and build
+  passes. `catalog.json` untouched.

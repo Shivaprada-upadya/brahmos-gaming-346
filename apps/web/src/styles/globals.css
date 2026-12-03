@@ -85,15 +85,31 @@
       transition-all duration-200 ease-smooth select-none;
   }
   .btn-primary {
-    @apply btn bg-accent text-primary px-5 py-2.5 hover:bg-accent-hover
-      hover:shadow-accent active:scale-[0.98];
+    @apply btn bg-accent text-primary px-5 py-2.5;
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+  }
+  .btn-primary:hover {
+    background-color: theme('colors.accent-hover');
+    box-shadow: theme('boxShadow.accent');
+  }
+  .btn-primary:active {
+    transform: scale(0.98);
   }
   .btn-secondary {
-    @apply btn border border-line-strong text-text-primary px-5 py-2.5
-      hover:bg-white/5 hover:border-white/25 active:scale-[0.98];
+    @apply btn border border-line-strong text-text-primary px-5 py-2.5;
+  }
+  .btn-secondary:hover {
+    @apply bg-white/5;
+    border-color: theme('colors.line-strong');
+  }
+  .btn-secondary:active {
+    transform: scale(0.98);
   }
   .btn-ghost {
-    @apply btn text-text-secondary px-3 py-2 hover:text-text-primary hover:bg-white/5;
+    @apply btn text-text-secondary px-3 py-2;
+  }
+  .btn-ghost:hover {
+    @apply text-text-primary bg-white/5;
   }
 
   /* Card surface */
