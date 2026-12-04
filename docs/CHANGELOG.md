@@ -178,3 +178,19 @@
   playback, share, related videos, and back navigation preserved.
 - Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
   dev /shorts + all routes 200. 4 pre-existing hook-deps warnings remain.
+
+## 0.0.12 — 2026-12-04 — Premium Live Page redesign
+
+- Redesigned `/live` into a premium streaming page with live/upcoming/past stream classification (no catalog/sync changes).
+- Added shared `classifyBroadcast()` / `getLiveBroadcasts()` / `getUpcomingBroadcasts()` / `getCompletedBroadcasts()` in `utils/youtube.ts`.
+- Conservative classification: `liveBroadcastContent` is authoritative but requires supporting metadata evidence (actual start time for LIVE, future scheduled start for UPCOMING, actual start+end for COMPLETED). Ordinary videos (`none`) are never classified as livestreams. Missing/invalid/contradictory metadata → unknown.
+- Added `formatBroadcastTime()` for local-timezone display formatting only.
+- New `components/video/BroadcastCard.tsx` with LIVE NOW / UPCOMING / REPLAY badges and time labels.
+- Redesigned `pages/Live.tsx`: hero with live count, three sections (Live Now / Upcoming / Past Streams), Channel CTA to YouTube. Empty states render when no classified broadcasts exist.
+- Updated `components/home/LivePreview.tsx` to use the same shared classification utilities; agrees with the Live page.
+- Added `liveBroadcastContent` and `liveStreamingDetails` to the shared `Video` type.
+- Updated `scripts/sync-youtube-catalog.js` to request `liveStreamingDetails` and extract live broadcast metadata fields.
+- Updated `scripts/validate-video-catalog.js` to validate optional live fields.
+- Added 22 classification tests in `utils/youtube.test.ts` (33 total tests).
+- All 111 catalog entries preserved; none currently have live metadata (all sections render honest empty states).
+- Verification: typecheck 0 errors, lint 0 errors, tests 33/33, validate 111 videos, build success.

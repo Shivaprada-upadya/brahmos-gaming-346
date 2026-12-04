@@ -459,3 +459,57 @@ catalog/sync changes.
 
 - Commit hash: 003bdae ("feat: redesign premium shorts experience")
 - Push status: ✅ Pushed to origin/master (local == remote)
+
+---
+
+## Premium Live Page redesign (COMPLETE)
+
+### Objective
+
+Redesign the premium `/live` streaming page with live/upcoming/past stream classification, keeping the homepage LivePreview consistent with the same classification logic. No catalog/sync changes.
+
+### Classification approach (conservative, documented)
+
+- Added shared `classifyBroadcast()` / `getLiveBroadcasts()` / `getUpcomingBroadcasts()` / `getCompletedBroadcasts()` to `utils/youtube.ts`.
+- `liveBroadcastContent` is authoritative but requires supporting metadata evidence:
+  - **LIVE**: `liveBroadcastContent === 'live'` AND valid `actualStartTime` must be present.
+  - **UPCOMING**: `liveBroadcastContent === 'upcoming'` AND valid `scheduledStartTime` in the future.
+  - **COMPLETED**: `liveBroadcastContent === 'completed'` AND valid `actualStartTime` + `actualEndTime`, OR strong evidence (both actual start and end, end in the past).
+  - `liveBroadcastContent === 'none'` (ordinary video) is never classified as a livestream.
+  - Missing, invalid, or contradictory metadata → null (unknown, not displayed).
+  - Time comparisons use `getTime()` (UTC milliseconds), not formatted strings.
+- Added `formatBroadcastTime()` for local-timezone display formatting only.
+- 0 of 111 catalog videos have live metadata — all sections render honest empty states. Nothing fabricated.
+
+### Implemented
+
+- `utils/youtube.ts` — `classifyBroadcast`, `getLiveBroadcasts`, `getUpcomingBroadcasts`, `getCompletedBroadcasts`, `formatBroadcastTime`, `LiveState` type, `ClassifiedBroadcast` interface.
+- `components/video/BroadcastCard.tsx` — new card with LIVE NOW / UPCOMING / REPLAY badges, time labels, real thumbnails, links to `/videos/:videoId`.
+- `pages/Live.tsx` — redesigned: hero with live count, three sections (Live Now / Upcoming / Past Streams), Channel CTA to YouTube. All sections use shared classification utilities.
+- `components/home/LivePreview.tsx` — now uses `classifyBroadcast` / `getLiveBroadcasts`; shows live count when data exists, honest empty state otherwise. Agrees with the Live page.
+- `packages/shared/types/index.ts` — added `liveBroadcastContent` and `liveStreamingDetails` to `Video` interface.
+- `scripts/sync-youtube-catalog.js` — requests `liveStreamingDetails` part, extracts `liveBroadcastContent` and `liveStreamingDetails` fields.
+- `scripts/validate-video-catalog.js` — validates optional live fields (`liveBroadcastContent` enum, ISO 8601 timestamps).
+- `utils/youtube.test.ts` — 22 new classification tests (LIVE, UPCOMING, COMPLETED, `none`, missing fields, invalid timestamps, contradictory metadata, timezone formatting, filter helpers).
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run test` | ✅ 33/33 tests pass |
+| `npm run validate:catalog` | ✅ 111 videos preserved |
+| `npm run build` | ✅ success |
+| `npm run dev` | ✅ /live, /, /videos, /shorts, /about, /privacy all 200 |
+| `git diff --check` | ✅ clean |
+
+### Remaining limitations
+
+- No catalog video currently has live broadcast metadata — all sections render empty states. Real-time livestream status is not guaranteed; the page reflects the latest synchronized catalog.
+- Timezone formatting uses the runtime's local timezone for display only; comparisons use UTC.
+
+### Git
+
+- Commit hash: pending
+- Push status: pending

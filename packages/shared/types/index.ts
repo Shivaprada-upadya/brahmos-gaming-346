@@ -8,6 +8,13 @@ export interface Video {
   duration?: string;
   playlistIds: string[];
   visibility: 'public' | 'private' | 'unlisted';
+  liveBroadcastContent?: 'live' | 'none' | 'upcoming' | 'completed';
+  liveStreamingDetails?: {
+    scheduledStartTime?: string;
+    actualStartTime?: string;
+    actualEndTime?: string;
+    concurrentViewers?: string;
+  };
 }
 
 export interface Playlist {

@@ -60,6 +60,19 @@ catalog.videos.forEach((video, i) => {
     errors.push(`${prefix}: invalid visibility '${video.visibility}'`);
   }
 
+  if (video.liveBroadcastContent && !['live', 'none', 'upcoming', 'completed'].includes(video.liveBroadcastContent)) {
+    errors.push(`${prefix}: invalid liveBroadcastContent '${video.liveBroadcastContent}'`);
+  }
+
+  const ls = video.liveStreamingDetails;
+  if (ls && typeof ls === 'object') {
+    for (const field of ['scheduledStartTime', 'actualStartTime', 'actualEndTime']) {
+      if (ls[field] && isNaN(Date.parse(ls[field]))) {
+        errors.push(`${prefix}: invalid liveStreamingDetails.${field} '${ls[field]}' (not ISO 8601)`);
+      }
+    }
+  }
+
   if (!Array.isArray(video.playlistIds)) {
     errors.push(`${prefix}: playlistIds must be an array`);
   }

@@ -210,7 +210,7 @@ async function getVideoMetadata(ids) {
   for (let i = 0; i < batches.length; i++) {
     const batch = batches[i];
     const data = await apiGet('videos', {
-      part: 'snippet,contentDetails,status',
+      part: 'snippet,contentDetails,status,liveStreamingDetails',
       id: batch.join(','),
       maxResults: MAX_RESULTS,
     });
@@ -245,6 +245,8 @@ async function getVideoMetadata(ids) {
         duration: contentDetails.duration || null, // ISO 8601, e.g. PT1M3S
         playlistIds: [],
         visibility: 'public',
+        liveBroadcastContent: snippet.liveBroadcastContent || null,
+        liveStreamingDetails: item.liveStreamingDetails || null,
       });
     }
     log(`videos.list batch ${i + 1}/${batches.length}: +${(data?.items || []).length} metadata`);
@@ -338,7 +340,7 @@ async function main() {
     syncMethod: 'playlistItems.list + videos.list (paginated)',
     note:
       `Channel ${CHANNEL_ID}. Retrieved complete uploads playlist across ${pages} page(s). ` +
-      `Discovered ${ids.length} ids, ${deduped.length} valid public videos. ` +
+      `Discovered ${ids.length} ids, ${deduped.length} valid public videos (incl. live broadcast metadata). ` +
       `API key never stored in catalog.`,
   };
 

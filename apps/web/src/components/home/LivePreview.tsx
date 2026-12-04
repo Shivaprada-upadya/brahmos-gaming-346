@@ -1,13 +1,26 @@
 import { Link } from 'react-router-dom';
+import { catalog } from '@/data/catalog';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { ROUTES } from '@/constants';
+import { classifyBroadcast, getLiveBroadcasts } from '@/utils/youtube';
 import { Radio, ArrowRight } from 'lucide-react';
 
-/**
- * Live preview. The catalog currently carries no live-stream metadata, so we
- * show an honest empty state and never fabricate a LIVE indicator.
- */
 export default function LivePreview() {
+  const classified = catalog.videos
+    .map((v) => classifyBroadcast({
+      videoId: v.videoId,
+      title: v.title,
+      thumbnail: v.thumbnail,
+      publishedAt: v.publishedAt,
+      duration: v.duration,
+      liveBroadcastContent: v.liveBroadcastContent,
+      liveStreamingDetails: v.liveStreamingDetails,
+    }))
+    .filter((b): b is NonNullable<typeof b> => b !== null);
+
+  const liveBroadcasts = getLiveBroadcasts(classified);
+  const hasLive = liveBroadcasts.length > 0;
+
   return (
     <section className="mb-16">
       <SectionHeading
@@ -24,11 +37,12 @@ export default function LivePreview() {
           </div>
           <div>
             <h3 className="text-text-primary font-semibold text-lg mb-1">
-              No live streams right now
+              {hasLive ? `${liveBroadcasts.length} live stream` : 'No live streams right now'}
             </h3>
             <p className="text-text-secondary text-sm max-w-md">
-              There are no active or scheduled live broadcasts at the moment.
-              Check the Live page for updates.
+              {hasLive
+                ? `Tune in now — ${liveBroadcasts.length} stream${liveBroadcasts.length !== 1 ? 's are' : ' is'} live.`
+                : 'There are no active or scheduled live broadcasts at the moment. Check the Live page for updates.'}
             </p>
           </div>
         </div>

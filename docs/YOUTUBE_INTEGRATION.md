@@ -33,10 +33,12 @@ Flow:
    resolve `contentDetails.relatedPlaylists.uploads`.
 2. `playlistItems.list` (part `contentDetails`) → **paginate** with
    `nextPageToken` until every page is consumed. No hardcoded limit.
-3. `videos.list` (parts `snippet,contentDetails,status`) → metadata fetched in
+3. `videos.list` (parts `snippet,contentDetails,status,liveStreamingDetails`) → metadata fetched in
    **batches of 50 ids**.
 4. Collect: videoId, title, description, thumbnail, publishedAt, duration (ISO
-   8601), video URL (derived from id), visibility.
+   8601), video URL (derived from id), visibility, `liveBroadcastContent`
+   (`'live' | 'none' | 'upcoming' | 'completed'`), and `liveStreamingDetails`
+   (`scheduledStartTime`, `actualStartTime`, `actualEndTime`, `concurrentViewers`).
 5. Exclude private/unlisted/deleted/unavailable/invalid videos. Dedupe by
    videoId. Sort newest-first by publishedAt.
 6. Validate every entry, then write `apps/web/src/data/catalog.json`.
@@ -101,7 +103,11 @@ is preserved, and the build completes normally. This is the safe default.
 ## Catalog schema
 
 Each video: `videoId`, `title`, `description`, `thumbnail`, `publishedAt`,
-`playlistIds`, `visibility` (+ optional `duration` in the generated data).
+`playlistIds`, `visibility` (+ optional `duration` in the generated data), plus
+optional live broadcast metadata:
+- `liveBroadcastContent?`: `'live' | 'none' | 'upcoming' | 'completed'`
+- `liveStreamingDetails?`: `{ scheduledStartTime?, actualStartTime?, actualEndTime?, concurrentViewers? }`
+
 Unavailable, deleted, or private videos are excluded.
 
 ## Validation
@@ -115,6 +121,8 @@ Unavailable, deleted, or private videos are excluded.
 - No duplicate video IDs
 - publishedAt is valid ISO 8601
 - visibility is one of: public, private, unlisted
+- `liveBroadcastContent` is one of: live, none, upcoming, completed (when present)
+- `liveStreamingDetails.scheduledStartTime/actualStartTime/actualEndTime` are valid ISO 8601 (when present)
 - playlistIds is an array
 
 ## Playback rules
