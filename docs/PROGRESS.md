@@ -401,3 +401,61 @@ system and the real 111-video catalog. No catalog/sync changes.
 
 - Commit hash: 11016ad ("feat: redesign premium videos library")
 - Push status: ✅ Pushed to origin/master (local == remote)
+
+---
+
+## Premium Shorts page redesign (COMPLETE)
+
+### Objective
+
+Rebuild `/shorts` into a premium, mobile-first YouTube Shorts discovery
+experience using the Phase 1 design system and the real 111-video catalog. No
+catalog/sync changes.
+
+### Classification approach (conservative, documented)
+
+- Added shared `isConfirmedShort(video)` / `getConfirmedShorts(videos)` to
+  `utils/youtube.ts`.
+- A video is a Short only if its title or description explicitly contains
+  `#shorts`. Duration is never the sole deciding factor (per requirement).
+- 62 of 111 catalog entries are confirmed Shorts; homepage Shorts preview now
+  uses the same shared utility for consistency.
+- Ambiguous videos are NOT classified as Shorts. Limitation documented.
+
+### Implemented
+
+- **Shorts hero**: heading, description, confirmed Shorts count badge,
+  cinematic hero-glow background.
+- **Discovery grid**: responsive 2/3/4/6 columns of vertical 9:16 `ShortsCard`,
+  real thumbnails, title, duration + date badge, lazy thumbnails.
+- **Search**: Shorts-only search (titles + descriptions, case-insensitive),
+  clear-on-Escape, result count, honest no-results state.
+- **Sorting**: Newest first, Oldest first, Title A–Z, Title Z–A.
+- **Load More**: 12/page, resets on search/sort change, hides when exhausted,
+  result count.
+- **Empty/error states**: no confirmed Shorts, no search results, loading,
+  catalog error. No fake Shorts.
+- **ShortsCard**: added duration chip + publication date.
+- Video detail route unchanged (`/videos/:videoId`); playback, share, related
+  videos, back navigation all preserved.
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run test` | ✅ 10/10 |
+| `npm run validate:catalog` | ✅ 111 videos |
+| `npm run build` | ✅ success |
+| `npm run dev` | ✅ /shorts, /, /videos, /live, /about, /privacy all 200; CSS 200 |
+| `git diff --check` | ✅ clean |
+
+### Remaining pre-existing issues
+
+- 4 ESLint `react-hooks/exhaustive-deps` warnings (`useSearch.ts`, `SEO.tsx`).
+
+### Git
+
+- Commit hash: 003bdae ("feat: redesign premium shorts experience")
+- Push status: ✅ Pushed to origin/master (local == remote)

@@ -160,3 +160,21 @@
 - Types: `Video.duration?`, expanded `SortBy` union; `formatDuration` util.
 - Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
   dev /videos/CSS 200. 4 pre-existing hook-deps warnings remain.
+
+## 0.0.11 — 2026-12-04 — Premium Shorts page redesign
+
+- Rebuilt `/shorts` into a premium, mobile-first Shorts discovery experience
+  using the Phase 1 design system and the real 111-video catalog (no catalog/
+  sync changes).
+- Conservative classification: shared `isConfirmedShort` / `getConfirmedShorts`
+  in `utils/youtube.ts`; a video is a Short only if title or description
+  explicitly contains `#shorts` (never duration alone). 62 of 111 entries are
+  confirmed Shorts; ambiguous videos are not classified. Limitation documented.
+- Shorts hero with confirmed Shorts count badge; responsive 2/3/4/6 column
+  vertical 9:16 grid; Shorts-only search (case-insensitive, clear-on-Escape);
+  sorting (newest, oldest, title A–Z, Z–A); Load More pagination (12/page);
+  honest empty/error states; no fake Shorts.
+- `ShortsCard` gained duration chip + publication date. Video detail route,
+  playback, share, related videos, and back navigation preserved.
+- Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
+  dev /shorts + all routes 200. 4 pre-existing hook-deps warnings remain.
