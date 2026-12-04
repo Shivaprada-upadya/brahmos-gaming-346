@@ -577,5 +577,55 @@ Created `apps/web/src/data/historical-livestreams.json` — a documented fallbac
 
 ### Git
 
-- Commit hash: pending
-- Push status: pending
+- Commit hash: e1ea756 ("feat: restore historical livestream archive")
+- Push status: ✅ Pushed to origin/master (local == remote)
+
+---
+
+## Phase 7 — Website-wide premium design audit & redesign (COMPLETE — committed)
+
+### Objective
+
+Standardize design tokens and improve pages across all routes (`/`, `/videos`, `/videos/:videoId`, `/shorts`, `/live`, `/playlists`, `/about`, `/privacy`, `*`) with a premium gaming design system, without touching catalog data.
+
+### Implemented
+
+- `docs/DESIGN_AUDIT.md` — website-wide design audit findings + prioritized P1–P4 improvement plan.
+- New `components/common/Badge.tsx` — `default`/`accent`/`ghost`/`outline` variants, `sm`/`md` sizes, used for LIVE NOW / UPCOMING / REPLAY / Shorts / duration labels.
+- New `components/common/Badge.test.tsx` — 8 tests covering variants, sizes, children, custom className.
+- `components/common/Card.tsx` — added `variant` prop (`default`/`accent`); accent = `bg-accent/10 border-accent/20`.
+- `components/common/index.ts` — export `Badge`.
+- `components/video/BroadcastCard.tsx` — replaced inline badge classes with `<Badge>`.
+- `components/video/ShortsCard.tsx` — replaced inline "Short" `<span>` with `<Badge variant="accent">`.
+- `components/video/VideoCard.tsx` — replaced inline duration `<span>` with `<Badge variant="default">`.
+- `pages/About.tsx` — h1→`SectionHeading`; CTA card→`Card variant="accent"`.
+- `pages/Privacy.tsx` — h1→`SectionHeading`.
+- `pages/Playlists.tsx` — h1/p→`SectionHeading`; empty state adds "Browse channel on YouTube" CTA.
+- `pages/NotFound.tsx` — added accessible search label (`htmlFor`/`id`) + inline search input; `min-h-[70vh]`.
+- `docs/DESIGN_AUDIT.md` created.
+
+### Catalog
+
+- 111 verified videos preserved (0 new, 0 updated, 0 deleted); 36 historical livestreams recovered via metadata.
+- `catalog.json` not modified by Phase 7 (only prebuild `lastSynced` timestamp touched during build, reverted before commit).
+
+### Verification (executed)
+
+| Check | Result |
+|---|---|
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run test` | ✅ 53/53 passing |
+| `npm run validate:catalog` | ✅ 111 videos |
+| `npm run build` | ✅ success (498.97 kB JS) |
+| `git diff --check` | ✅ clean |
+
+### Remaining limitations
+
+- No browser tooling available — responsive visual verification at 320/375/430/768/1024/1440/1920 px widths not performed; all visual findings are source-code-based.
+- Production deployment pending Cloudflare Pages automatic deploy after push.
+
+### Git
+
+- Commit hash: 47a133f ("design: polish Brahmos Gaming website experience")
+- Push status: ✅ Pushed to origin/master (local == origin/master == 47a133f)

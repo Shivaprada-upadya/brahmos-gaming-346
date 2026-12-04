@@ -1,5 +1,22 @@
 # Changelog — Brahmos Gaming
 
+## 0.0.14 — 2026-12-04 — Phase 7: Website-wide premium design audit & redesign
+
+- Added `docs/DESIGN_AUDIT.md` — website-wide design audit findings + prioritized P1–P4 improvement plan.
+- Added `components/common/Badge.tsx` — `default`/`accent`/`ghost`/`outline` variants, `sm`/`md` sizes, used for LIVE NOW / UPCOMING / REPLAY / Shorts / duration labels.
+- Added `components/common/Badge.test.tsx` — 8 tests covering variants, sizes, children, custom className.
+- Updated `components/common/Card.tsx` — added `variant` prop (`default`/`accent`); accent variant = `bg-accent/10 border-accent/20`.
+- Updated `components/common/index.ts` — export `Badge`.
+- Updated `components/video/BroadcastCard.tsx` — replaced inline badge classes with `<Badge>`.
+- Updated `components/video/ShortsCard.tsx` — replaced inline "Short" `<span>` with `<Badge variant="accent">`.
+- Updated `components/video/VideoCard.tsx` — replaced inline duration `<span>` with `<Badge variant="default">`.
+- Updated `pages/About.tsx` — h1→`SectionHeading`; CTA card→`Card variant="accent"`.
+- Updated `pages/Privacy.tsx` — h1→`SectionHeading`.
+- Updated `pages/Playlists.tsx` — h1/p→`SectionHeading`; empty state adds "Browse channel on YouTube" CTA.
+- Updated `pages/NotFound.tsx` — added accessible search label (`htmlFor`/`id`) + inline search input; `min-h-[70vh]`.
+- Verification: lint 0 errors, typecheck 0 errors, tests 53/53 passing, validate catalog 111 videos, build success (498.97 kB JS), `git diff --check` clean.
+- Commit: `47a133f` ("design: polish Brahmos Gaming website experience"), pushed to origin/master.
+
 ## 0.0.13 — 2026-12-04 — Phase 6: Historical Livestream Recovery & Premium Live Page Improvement
 
 - Root cause of missing previous streams: YouTube returns `liveBroadcastContent: "none"` (not `"completed"`) for archived livestream video resources. Archived livestreams are identified solely through `liveStreamingDetails.actualStartTime` + `liveStreamingDetails.actualEndTime` evidence. Phase 5 classification required `liveBroadcastContent === 'completed'`, which YouTube never returns, so no completed streams were classified.
