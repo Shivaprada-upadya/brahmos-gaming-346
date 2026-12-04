@@ -1,5 +1,18 @@
 # Changelog — Brahmos Gaming
 
+## 0.0.15 — 2026-12-04 — Phase 8: Production bug fixes, subscribe URL correction & responsive design polish
+
+- Fixed incorrect YouTube Subscribe URL (`@brahmosgaming346` missing trailing `8`) — all Subscribe CTAs now point to the permanent channel-ID URL `https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw?sub_confirmation=1`.
+- Centralized canonical channel-ID URLs in `packages/shared/constants/index.ts` (`CHANNEL.youtubeUrl`, `YOUTUBE.channelUrl`, `YOUTUBE.subscribeUrl`); `handle` → `@brahmosgaming3468`.
+- All 8 Subscribe/CTA locations (Header ×2, Footer ×3, About ×2, FinalCTA ×1, Live ×1) use the centralized constants; external links open in new tab with `rel="noopener noreferrer"`.
+- `pages/Live.tsx` — replaced client-side `Link` with `<a>` for external YouTube Subscribe URL; hero count label changed from "0 live" to "0 active" (represents active streams); Previous Streams still displays 36 recovered historical livestreams.
+- `components/video/VideoCard.tsx` — increased metadata overlay gap for duration badge + date readability.
+- `components/video/ShortsCard.tsx` — duration chip now uses `<Badge>` (Phase 7 consistency); improved metadata spacing.
+- Added `apps/web/src/constants.test.ts` — 7 tests verifying canonical URL contains correct channel ID, `@handle` form not used, subscribeUrl contains `sub_confirmation=1`.
+- Updated `README.md` channel URL to permanent channel-ID form.
+- Verification: lint 0 errors, typecheck 0 errors, tests 60/60 passing, validate catalog 111 videos, build success (498.99 kB JS), `git diff --check` clean.
+- Commit: `444091b` ("fix: correct YouTube subscription links and polish responsive UI"), pushed to origin/master.
+
 ## 0.0.14 — 2026-12-04 — Phase 7: Website-wide premium design audit & redesign
 
 - Added `docs/DESIGN_AUDIT.md` — website-wide design audit findings + prioritized P1–P4 improvement plan.

@@ -629,3 +629,67 @@ Standardize design tokens and improve pages across all routes (`/`, `/videos`, `
 
 - Commit hash: 47a133f ("design: polish Brahmos Gaming website experience")
 - Push status: ✅ Pushed to origin/master (local == origin/master == 47a133f)
+
+---
+
+## Phase 8 — Production bug fixes, subscribe URL correction & responsive design polish (COMPLETE — committed)
+
+### Root cause of incorrect Subscribe URL
+
+`packages/shared/constants/index.ts` defined the channel handle as `@brahmosgaming346` (missing the trailing `8`). All `YOUTUBE.channelUrl` and `YOUTUBE.subscribeUrl` constants, and `CHANNEL.youtubeUrl`, pointed to `https://www.youtube.com/@brahmosgaming346...` which returns HTTP 404. Every Subscribe CTA imported these constants, so all were broken.
+
+### Correct canonical YouTube URL
+
+- Correct handle: `@brahmosgaming3468`
+- Permanent channel ID: `UCeFRX2ACldJRkNuqKImNbIw`
+- Canonical channel URL: `https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw`
+- Canonical subscribe URL: `https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw?sub_confirmation=1`
+
+### Subscribe CTAs corrected (6 locations, all via centralized constants)
+
+1. `apps/web/src/components/layout/Header.tsx` — desktop Subscribe button (`YOUTUBE.subscribeUrl`)
+2. `apps/web/src/components/layout/Header.tsx` — mobile drawer "Subscribe on YouTube" (`YOUTUBE.subscribeUrl`)
+3. `apps/web/src/components/layout/Footer.tsx` — brand section Subscribe button (`YOUTUBE.subscribeUrl`)
+4. `apps/web/src/components/layout/Footer.tsx` — Channel list Subscribe link (`YOUTUBE.subscribeUrl`)
+5. `apps/web/src/components/layout/Footer.tsx` — Channel list "YouTube Channel" link (`YOUTUBE.channelUrl`)
+6. `apps/web/src/pages/About.tsx` — "Open YouTube Channel" (`YOUTUBE.channelUrl`) + "Subscribe" (`YOUTUBE.subscribeUrl`)
+7. `apps/web/src/components/home/FinalCTA.tsx` — "Subscribe on YouTube" (`YOUTUBE.subscribeUrl`)
+8. `apps/web/src/pages/Live.tsx` — Channel CTA Subscribe (changed `Link`→`<a>` for external URL; now uses `CHANNEL.youtubeUrl`)
+
+All CTAs open in a new tab with `rel="noopener noreferrer"`. Visitors make their own subscription choice.
+
+### Implementation
+
+- `packages/shared/constants/index.ts` — centralized canonical channel-ID URLs; `handle` → `@brahmosgaming3468`; `CHANNEL.youtubeUrl`, `YOUTUBE.channelUrl`, `YOUTUBE.subscribeUrl` → permanent channel-ID form.
+- `apps/web/src/pages/Live.tsx` — replaced client-side `Link` with `<a>` for the external YouTube Subscribe URL; removed now-unused `Link` import.
+- `apps/web/src/pages/Live.tsx` — hero count label changed from "0 live" to "0 active" (count represents active streams, not total broadcasts); Previous Streams section still displays the 36 recovered historical livestreams.
+- `apps/web/src/components/video/VideoCard.tsx` — increased metadata overlay gap (gap-1.5 → gap-2.5) for duration badge + date readability.
+- `apps/web/src/components/video/ShortsCard.tsx` — duration chip now uses `<Badge>` (consistency with Phase 7); improved metadata spacing.
+- `apps/web/src/constants.test.ts` — NEW: 7 tests verifying canonical URL contains correct channel ID, `@handle` form not used in constants, subscribeUrl contains `sub_confirmation=1`.
+- `README.md` — channel URL updated to permanent channel-ID form.
+
+### Catalog
+
+- 111 verified videos preserved (0 new, 0 updated, 0 deleted); 36 historical livestreams recovered via metadata.
+- `catalog.json` not modified by Phase 8 (prebuild `lastSynced` timestamp touched during build, reverted before commit).
+- Channel handle confirmed `@brahmosgaming3468` by sync and validation.
+
+### Verification (executed)
+
+| Check | Result |
+|---|---|
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run test` | ✅ 60/60 passing |
+| `npm run validate:catalog` | ✅ 111 videos, handle `@brahmosgaming3468` |
+| `npm run build` | ✅ success (498.99 kB JS) |
+| `git diff --check` | ✅ clean |
+
+### Browser verification limitation
+
+No browser tooling available — responsive visual verification at 320/375/430/768/1024/1440/1920 px widths not performed; all visual findings are source-code-based. Production deployment pending Cloudflare Pages automatic deploy after push.
+
+### Git
+
+- Commit hash: 444091b ("fix: correct YouTube subscription links and polish responsive UI")
+- Push status: ✅ Pushed to origin/master (local == origin/master == 444091b)
