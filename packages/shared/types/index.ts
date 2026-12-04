@@ -5,6 +5,7 @@ export interface Video {
   description: string;
   thumbnail: string;
   publishedAt: string;
+  duration?: string;
   playlistIds: string[];
   visibility: 'public' | 'private' | 'unlisted';
 }
@@ -29,6 +30,6 @@ export interface Catalog {
   playlists: Playlist[];
 }
 
-export type SortBy = 'date' | 'title';
+export type SortBy = 'date-desc' | 'date-asc' | 'title-asc' | 'title-desc';
 
 export type Visibility = 'public' | 'private' | 'unlisted';

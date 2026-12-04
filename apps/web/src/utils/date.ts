@@ -6,6 +6,19 @@ export function formatDate(isoString: string): string {
   });
 }
 
+export function formatDuration(iso8601?: string | null): string {
+  if (!iso8601) return '';
+  const m = /^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso8601);
+  if (!m) return '';
+  const h = +(m[1] || 0);
+  const min = +(m[2] || 0);
+  const s = +(m[3] || 0);
+  if (h > 0) {
+    return `${h}:${min.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+  return `${min}:${s.toString().padStart(2, '0')}`;
+}
+
 export function formatRelativeDate(isoString: string): string {
   const date = new Date(isoString);
   const now = new Date();

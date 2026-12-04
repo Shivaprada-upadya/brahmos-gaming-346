@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { getYouTubeThumbnailUrl, isValidVideoId } from '@/utils/youtube';
-import { formatRelativeDate } from '@/utils/date';
+import { formatRelativeDate, formatDuration } from '@/utils/date';
 import { Card } from '@/components/common/Card';
 import { Video } from '@/types';
+import { Clock } from 'lucide-react';
 
 interface VideoCardProps {
   video: Video;
@@ -12,6 +13,7 @@ export function VideoCard({ video }: VideoCardProps) {
   const thumbnailUrl = isValidVideoId(video.videoId)
     ? getYouTubeThumbnailUrl(video.videoId)
     : '';
+  const duration = formatDuration(video.duration);
 
   return (
     <Card padding="none" className="group cursor-pointer overflow-hidden hover:border-accent/50 transition-colors">
@@ -23,9 +25,16 @@ export function VideoCard({ video }: VideoCardProps) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-end p-3">
-          <span className="text-text-primary text-sm font-medium shadow-md">
-            {formatRelativeDate(video.publishedAt)}
-          </span>
+          <div className="flex items-center gap-1.5">
+            {duration && (
+              <span className="text-[10px] text-text-primary/90 font-medium bg-black/40 px-1.5 py-0.5 rounded">
+                <Clock className="w-3 h-3" /> {duration}
+              </span>
+            )}
+            <span className="text-[10px] text-text-primary font-medium">
+              {formatRelativeDate(video.publishedAt)}
+            </span>
+          </div>
         </div>
       </div>
       <Link to={`/videos/${video.videoId}`} className="mt-2 block">

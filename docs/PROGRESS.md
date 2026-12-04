@@ -356,3 +356,48 @@ Phase 1 design system and the real 111-video catalog. No catalog/sync changes.
 
 - Commit hash: (pending)
 - Push status: (pending)
+
+---
+
+## Phase 8 — Premium Videos page redesign (COMPLETE)
+
+### Objective
+
+Redesign `/videos` into a premium gaming-video library using the Phase 1 design
+system and the real 111-video catalog. No catalog/sync changes.
+
+### Implemented
+
+- **Page hero**: heading, description, total video count badge, cinematic
+  hero-glow background.
+- **Search**: prominent search field matching titles + descriptions,
+  case-insensitive, clear-on-Escape, useful empty state, no API calls (static
+  catalog).
+- **Filters**: All videos / Regular videos (excludes confirmed `#shorts` — not
+  duration-only guesses).
+- **Sorting**: Newest first, Oldest first, Title A–Z, Title Z–A (expanded
+  `SortBy` type).
+- **Video grid**: responsive 1/2/3/4 columns, real thumbnails, title, duration +
+  publication date badge, `VideoCard` reuse, lazy thumbnails.
+- **Pagination / Load More**: 12/page, resets on search/filter/sort change,
+  hides when no more results, result count.
+- **Empty/error states**: loading, no videos, no search results, catalog error.
+- **VideoCard**: added duration chip + date.
+- **Types**: `Video.duration?`, expanded `SortBy` union; `formatDuration` util.
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run test` | ✅ 10/10 |
+| `npm run validate:catalog` | ✅ 111 videos |
+| `npm run build` | ✅ success |
+| `npm run dev` | ✅ /videos 200, CSS 200 (no error) |
+| `git diff --check` | ✅ clean |
+
+### Git
+
+- Commit hash: (pending)
+- Push status: (pending)

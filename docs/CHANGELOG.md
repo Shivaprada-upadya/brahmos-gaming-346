@@ -144,3 +144,19 @@
   reduced-motion, CSS backgrounds, no new deps.
 - Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
   dev home/CSS 200. 4 pre-existing hook-deps warnings remain.
+
+## 0.0.10 — 2026-12-04 — Phase 8: Premium Videos page redesign
+
+- Redesigned `/videos` into a premium gaming-video library using the Phase 1
+  design system and the real 111-video catalog (no catalog/sync changes).
+- Page hero with total video count badge; search (titles + descriptions,
+  case-insensitive); filters (All / Regular videos); expanded sorting (newest,
+  oldest, title A–Z, title Z–A).
+- Responsive video grid (1/2/3/4 columns), real thumbnails, duration + date
+  badge on `VideoCard`, lazy thumbnails.
+- Load More pagination (12/page), resets on search/filter/sort change, hides
+  when exhausted, result count.
+- Empty/error states: loading, no videos, no search results, catalog error.
+- Types: `Video.duration?`, expanded `SortBy` union; `formatDuration` util.
+- Verification: typecheck 0, lint 0 errors, tests 10/10, validate 111, build OK,
+  dev /videos/CSS 200. 4 pre-existing hook-deps warnings remain.

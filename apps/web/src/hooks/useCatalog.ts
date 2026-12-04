@@ -26,13 +26,21 @@ export function searchVideos(
 
 export function sortVideos(
   videos: typeof catalog.videos,
-  sortBy: 'date' | 'title',
+  sortBy: 'date-desc' | 'date-asc' | 'title-asc' | 'title-desc' | 'date' | 'title',
 ): typeof catalog.videos {
   const sorted = [...videos];
-  if (sortBy === 'date') {
+  const mode =
+    sortBy === 'date' ? 'date-desc' : sortBy === 'title' ? 'title-asc' : sortBy;
+  if (mode === 'date-desc') {
     sorted.sort(
       (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
     );
+  } else if (mode === 'date-asc') {
+    sorted.sort(
+      (a, b) => new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime(),
+    );
+  } else if (mode === 'title-desc') {
+    sorted.sort((a, b) => b.title.localeCompare(a.title));
   } else {
     sorted.sort((a, b) => a.title.localeCompare(b.title));
   }
