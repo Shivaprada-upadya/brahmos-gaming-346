@@ -1,5 +1,18 @@
 # Changelog — Brahmos Gaming
 
+## 0.0.13 — 2026-12-04 — Phase 6: Historical Livestream Recovery & Premium Live Page Improvement
+
+- Root cause of missing previous streams: YouTube returns `liveBroadcastContent: "none"` (not `"completed"`) for archived livestream video resources. Archived livestreams are identified solely through `liveStreamingDetails.actualStartTime` + `liveStreamingDetails.actualEndTime` evidence. Phase 5 classification required `liveBroadcastContent === 'completed'`, which YouTube never returns, so no completed streams were classified.
+- Ran metadata refresh via `scripts/sync-youtube-catalog.js` requesting `snippet,contentDetails,status,liveStreamingDetails`. All 111 catalog videos preserved (0 new, 0 updated).
+- Recovered 36 completed livestreams (all with `liveBC="none"` but valid `actualStartTime` + `actualEndTime`). 0 active, 0 upcoming, 75 ordinary.
+- Fixed `classifyBroadcast()`: completed streams take precedence over LIVE; contradictory timestamps (end before start, future end) rejected; end time must be >= start time.
+- Added `getHistoricalLivestreams()` utility for manifest-based historical ID resolution.
+- Created `apps/web/src/data/historical-livestreams.json` — documented fallback manifest for verified historical livestream IDs lacking metadata evidence (empty, all 36 recovered via metadata).
+- Redesigned `pages/Live.tsx`: Live Now / Upcoming / Previous Live Streams sections with honest empty states, Channel CTA, manifest integration.
+- Updated `components/home/LivePreview.tsx`: shows live stream when active; otherwise latest previous livestream with end time; honest empty state otherwise.
+- Added 12 new classification tests (45 total): completed with `liveBC='none'`, contradictory timestamps, end-before-start, future end, missing start/end, title-based guesses, historical manifest dedup/missing/sorting.
+- All 111 original catalog videos preserved; no duplicates; no secrets in diff.
+
 ## 0.0.1 — 2026-12-03 — Phase 0: Repository inspection and project planning
 
 - Repository inspected: `D:\Projects\Bramos_Gaming346` is empty; not a git repository

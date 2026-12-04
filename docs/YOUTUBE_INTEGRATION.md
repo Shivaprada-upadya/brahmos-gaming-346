@@ -106,7 +106,13 @@ Each video: `videoId`, `title`, `description`, `thumbnail`, `publishedAt`,
 `playlistIds`, `visibility` (+ optional `duration` in the generated data), plus
 optional live broadcast metadata:
 - `liveBroadcastContent?`: `'live' | 'none' | 'upcoming' | 'completed'`
+  - YouTube returns `'live'` for active streams, `'upcoming'` for scheduled
+    streams, and `'none'` for everything else — including archived livestream
+    recordings. YouTube does **not** return `'completed'` for video resources.
 - `liveStreamingDetails?`: `{ scheduledStartTime?, actualStartTime?, actualEndTime?, concurrentViewers? }`
+  - Archived livestreams are identified by valid `actualStartTime` +
+    `actualEndTime` (end in the past, end >= start), even when
+    `liveBroadcastContent === 'none'`.
 
 Unavailable, deleted, or private videos are excluded.
 
@@ -134,6 +140,36 @@ Unavailable, deleted, or private videos are excluded.
 - Thumbnails and metadata are not altered
 - YouTube is clearly identified as the content source
 
+## Completed livestream identification
+
+Archived livestream recordings are identified through `liveStreamingDetails`
+evidence, not `liveBroadcastContent`:
+
+1. A video is a **completed livestream** when `liveStreamingDetails.actualStartTime`
+   and `liveStreamingDetails.actualEndTime` are both valid ISO 8601 timestamps,
+   `actualEndTime` is in the past, and `actualEndTime >= actualStartTime`.
+2. This is sufficient evidence even when `liveBroadcastContent === 'none'`
+   (YouTube never returns `'completed'` for video resources).
+3. Videos without both actual start and actual end evidence are NOT classified
+   as livestreams, regardless of title keywords ("live", "stream") or duration.
+4. `liveBroadcastContent === 'live'` requires valid `actualStartTime` and no
+   past `actualEndTime` to be classified as active.
+
+## Historical livestream manifest
+
+`apps/web/src/data/historical-livestreams.json` contains a `videoIds` array of
+verified YouTube video IDs for past livestream recordings that lack
+`liveStreamingDetails` metadata evidence.
+
+- The Live page first classifies catalog videos using `classifyBroadcast()`.
+- IDs from the manifest that exist in the catalog but were not already
+  classified are added to the "Previous Live Streams" section.
+- IDs not found in the catalog are reported separately and not displayed.
+- To add a verified ID: confirm it is a past livestream recording on YouTube,
+  add it to `videoIds`, run `npm run validate:catalog` to confirm it exists in
+  `catalog.json`, then commit and push.
+- Do not invent IDs or add ordinary gaming videos.
+
 ## Troubleshooting
 
 - **"Synchronization SKIPPED: YOUTUBE_API_KEY is not set"** — set the env var
@@ -153,6 +189,10 @@ Unavailable, deleted, or private videos are excluded.
 (3 uploads-playlist pages, 111 discovered = 111 valid, 0 skipped) and written to
 `apps/web/src/data/catalog.json` (`_meta.source = "youtube-data-api-v3"`).
 
+- All 111 videos now have `liveBroadcastContent` populated (all `"none"`).
+- 36 videos have `liveStreamingDetails` with valid `actualStartTime` +
+  `actualEndTime` — these are identified as completed livestream recordings.
+- 0 videos have `liveBroadcastContent === 'live'` or `'upcoming'`.
 - Local builds load `YOUTUBE_API_KEY` from the gitignored `.env` (dependency-free
   loader in the sync script).
 - Cloudflare Pages uses its own `YOUTUBE_API_KEY` environment variable; each

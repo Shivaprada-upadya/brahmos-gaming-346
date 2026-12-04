@@ -2,7 +2,12 @@ import { Link } from 'react-router-dom';
 import { catalog } from '@/data/catalog';
 import { SectionHeading } from '@/components/common/SectionHeading';
 import { ROUTES } from '@/constants';
-import { classifyBroadcast, getLiveBroadcasts } from '@/utils/youtube';
+import {
+  classifyBroadcast,
+  getLiveBroadcasts,
+  getCompletedBroadcasts,
+  formatBroadcastTime,
+} from '@/utils/youtube';
 import { Radio, ArrowRight } from 'lucide-react';
 
 export default function LivePreview() {
@@ -19,7 +24,9 @@ export default function LivePreview() {
     .filter((b): b is NonNullable<typeof b> => b !== null);
 
   const liveBroadcasts = getLiveBroadcasts(classified);
+  const completedBroadcasts = getCompletedBroadcasts(classified);
   const hasLive = liveBroadcasts.length > 0;
+  const latestCompleted = completedBroadcasts[0];
 
   return (
     <section className="mb-16">
@@ -36,14 +43,42 @@ export default function LivePreview() {
             <Radio className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="text-text-primary font-semibold text-lg mb-1">
-              {hasLive ? `${liveBroadcasts.length} live stream` : 'No live streams right now'}
-            </h3>
-            <p className="text-text-secondary text-sm max-w-md">
-              {hasLive
-                ? `Tune in now — ${liveBroadcasts.length} stream${liveBroadcasts.length !== 1 ? 's are' : ' is'} live.`
-                : 'There are no active or scheduled live broadcasts at the moment. Check the Live page for updates.'}
-            </p>
+            {hasLive ? (
+              <>
+                <h3 className="text-text-primary font-semibold text-lg mb-1">
+                  {liveBroadcasts.length} live stream
+                </h3>
+                <p className="text-text-secondary text-sm max-w-md">
+                  Tune in now — {liveBroadcasts.length} stream{
+                    liveBroadcasts.length !== 1 ? 's are' : ' is'
+                  } live.
+                </p>
+              </>
+            ) : latestCompleted ? (
+              <>
+                <h3 className="text-text-primary font-semibold text-lg mb-1">
+                  Latest previous stream
+                </h3>
+                <p className="text-text-secondary text-sm max-w-md">
+                  {latestCompleted.title}
+                  {latestCompleted.actualEndTime && (
+                    <span className="ml-2 text-text-tertiary">
+                      · Ended {formatBroadcastTime(latestCompleted.actualEndTime)}
+                    </span>
+                  )}
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-text-primary font-semibold text-lg mb-1">
+                  No live streams right now
+                </h3>
+                <p className="text-text-secondary text-sm max-w-md">
+                  There are no active or scheduled live broadcasts at the
+                  moment. Check the Live page for updates.
+                </p>
+              </>
+            )}
           </div>
         </div>
         <Link to={ROUTES.live} className="btn-secondary shrink-0 w-fit">

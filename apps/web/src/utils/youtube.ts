@@ -64,12 +64,15 @@ export interface ClassifiedBroadcast {
   actualStartTime?: string;
   actualEndTime?: string;
   concurrentViewers?: string;
-}
-
-/**
+}/**
  * Conservative livestream classification.
- * YouTube `liveBroadcastContent` is authoritative but requires supporting
- * metadata evidence before a video is displayed as LIVE, UPCOMING, or REPLAY.
+ *
+ * YouTube `snippet.liveBroadcastContent` values are: 'live', 'upcoming', 'none'.
+ * YouTube does NOT return 'completed' for archived video resources. Archived
+ * livestreams are identified solely through `liveStreamingDetails.actualStartTime`
+ * + `liveStreamingDetails.actualEndTime` evidence, even when
+ * `liveBroadcastContent === 'none'`.
+ *
  * We never infer live status from publication date, duration, title, or
  * thumbnail. Missing, invalid, or contradictory metadata → null (unknown).
  */
@@ -105,8 +108,35 @@ export function classifyBroadcast(video: {
   const actualEndValid =
     actualEnd !== null && !Number.isNaN(actualEnd.getTime());
 
-  // LIVE: authoritative 'live' state supported by actual-start evidence.
-  if (liveBroadcastContent === 'live' && actualStartValid) {
+  // COMPLETED: requires valid actual start AND actual end, end in the past,
+  // and end not earlier than start. Sufficient evidence even when
+  // liveBroadcastContent === 'none' (YouTube never returns 'completed' for
+  // archived video resources).
+  if (
+    actualStartValid &&
+    actualEndValid &&
+    actualEnd.getTime() <= now &&
+    actualEnd.getTime() >= actualStart.getTime()
+  ) {
+    return {
+      videoId: video.videoId,
+      title: video.title,
+      thumbnail: video.thumbnail,
+      publishedAt: video.publishedAt,
+      duration: video.duration,
+      state: 'completed',
+      actualStartTime: actualStartRaw,
+      actualEndTime: actualEndRaw,
+    };
+  }
+
+  // LIVE: authoritative 'live' state, requires actual-start evidence.
+  // Not shown if a past actualEndTime exists (stream has ended).
+  if (
+    liveBroadcastContent === 'live' &&
+    actualStartValid &&
+    !(actualEndValid && actualEnd.getTime() <= now)
+  ) {
     return {
       videoId: video.videoId,
       title: video.title,
@@ -133,25 +163,6 @@ export function classifyBroadcast(video: {
       duration: video.duration,
       state: 'upcoming',
       scheduledStartTime: scheduledRaw,
-    };
-  }
-
-  // COMPLETED: requires authoritative 'completed' with actual-start AND
-  // actual-end evidence, or strong evidence (both actual start and actual end,
-  // end in the past).
-  if (
-    (liveBroadcastContent === 'completed' && actualStartValid && actualEndValid) ||
-    (actualStartValid && actualEndValid && actualEnd.getTime() <= now)
-  ) {
-    return {
-      videoId: video.videoId,
-      title: video.title,
-      thumbnail: video.thumbnail,
-      publishedAt: video.publishedAt,
-      duration: video.duration,
-      state: 'completed',
-      actualStartTime: actualStartRaw,
-      actualEndTime: actualEndRaw,
     };
   }
 
@@ -183,4 +194,59 @@ export function formatBroadcastTime(iso?: string | null): string {
     minute: '2-digit',
     timeZoneName: 'short',
   });
+}
+
+export interface HistoricalLivestreamResult {
+  videos: Array<{
+    videoId: string;
+    title: string;
+    thumbnail: string;
+    publishedAt: string;
+    duration?: string;
+  }>;
+  missingIds: string[];
+}
+
+/**
+ * Resolves historical livestream IDs against the catalog.
+ * Only returns videos that exist in the catalog (verified public uploads).
+ * Sorts newest-first by publishedAt.
+ * Reports IDs that are in the manifest but not found in the catalog.
+ */
+export function getHistoricalLivestreams(
+  historicalIds: string[],
+  catalogVideos: Array<{
+    videoId: string;
+    title: string;
+    thumbnail: string;
+    publishedAt: string;
+    duration?: string;
+  }>,
+): HistoricalLivestreamResult {
+  const catalogById = new Map(
+    catalogVideos.map((v) => [v.videoId, v]),
+  );
+  const missingIds: string[] = [];
+  const videos: HistoricalLivestreamResult['videos'] = [];
+  const seenIds = new Set<string>();
+
+  for (const id of historicalIds) {
+    // Deduplicate: skip IDs already processed.
+    if (seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const video = catalogById.get(id);
+    if (video) {
+      videos.push(video);
+    } else {
+      missingIds.push(id);
+    }
+  }
+
+  videos.sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+  );
+
+  return { videos, missingIds };
 }

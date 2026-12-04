@@ -513,3 +513,69 @@ Redesign the premium `/live` streaming page with live/upcoming/past stream class
 
 - Commit hash: pending
 - Push status: pending
+
+---
+
+## Phase 6 — Historical Livestream Recovery & Premium Live Page Improvement (COMPLETE)
+
+### Root cause of missing previous streams
+
+YouTube's `snippet.liveBroadcastContent` returns `'none'` (not `'completed'`) for archived livestream video resources. Archived livestreams are identified solely through `liveStreamingDetails.actualStartTime` + `liveStreamingDetails.actualEndTime` evidence. The Phase 5 classification required `liveBroadcastContent === 'completed'`, which YouTube never returns, so no completed streams were ever classified.
+
+### Metadata refresh
+
+Ran `scripts/sync-youtube-catalog.js` with `YOUTUBE_API_KEY` from the local `.env` to refresh metadata for all 111 catalog videos. The script requests `snippet,contentDetails,status,liveStreamingDetails` via `videos.list`.
+
+**Results:**
+- Total catalog videos before: 111
+- Total catalog videos after: 111 (all preserved, 0 new, 0 updated)
+- Videos with `liveStreamingDetails`: 36
+- Completed livestreams recovered: 36 (all with `liveBroadcastContent === 'none'` but valid `actualStartTime` + `actualEndTime`)
+- Active livestreams: 0
+- Upcoming livestreams: 0
+- Ordinary videos: 75
+
+No `search.list` API discovery was needed — all 36 completed streams were recovered through metadata refresh.
+
+### Classification rules (fixed)
+
+- **LIVE NOW**: `liveBroadcastContent === 'live'` AND valid `actualStartTime`. Not shown if a past `actualEndTime` exists.
+- **UPCOMING**: `liveBroadcastContent === 'upcoming'` AND valid future `scheduledStartTime` (compared via `Date.getTime()`).
+- **PREVIOUS LIVE STREAMS / COMPLETED**: Valid `actualStartTime` AND valid `actualEndTime`, end in the past, end not earlier than start. Sufficient even when `liveBroadcastContent === 'none'`.
+- **UNKNOWN**: Missing, invalid, or contradictory metadata; ordinary videos; title/duration-based guesses.
+
+### Historical manifest
+
+Created `apps/web/src/data/historical-livestreams.json` — a documented fallback mechanism for verified historical livestream IDs that lack `liveStreamingDetails` evidence. Currently empty (all 36 streams recovered via metadata). Channel owner can add verified IDs following the documented procedure.
+
+### Implemented
+
+- `utils/youtube.ts` — Fixed `classifyBroadcast()`: completed streams take precedence over LIVE; contradictory timestamps rejected; `getHistoricalLivestreams()` utility for manifest resolution; `HistoricalLivestreamResult` interface.
+- `components/video/BroadcastCard.tsx` — reused from Phase 5 (LIVE NOW / UPCOMING / REPLAY badges).
+- `pages/Live.tsx` — Premium Live page with three sections (Live Now / Upcoming / Previous Live Streams), honest empty states, Channel CTA, manifest integration.
+- `components/home/LivePreview.tsx` — Shows live stream when active; otherwise shows latest previous livestream with end time; honest empty state otherwise.
+- `apps/web/src/data/historical-livestreams.json` — Verified historical livestream ID manifest (empty, documented).
+- `utils/youtube.test.ts` — 45 tests total (33 from Phase 5 + 12 new Phase 6 tests covering completed streams with `liveBC='none'`, contradictory timestamps, end-before-start, future end, missing start/end, title-based guesses, historical manifest dedup/missing/sorting).
+
+### Verification (executed)
+
+| Check | Result |
+|-------|--------|
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run lint` | ✅ 0 errors (4 pre-existing warnings) |
+| `npm run test` | ✅ 45/45 tests pass |
+| `npm run validate:catalog` | ✅ 111 videos preserved |
+| `npm run build` | ✅ success |
+| `git diff --check` | ✅ clean |
+
+### Remaining limitations
+
+- No catalog video currently has `liveBroadcastContent === 'live'` or `'upcoming'` — Live Now and Upcoming sections render honest empty states.
+- 36 previous livestreams recovered and displayed in the Previous Live Streams section.
+- Real-time livestream status is not guaranteed; the page reflects the latest synchronized catalog.
+- Timezone formatting uses the runtime's local timezone for display only; comparisons use UTC.
+
+### Git
+
+- Commit hash: pending
+- Push status: pending

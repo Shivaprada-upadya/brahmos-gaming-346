@@ -1,6 +1,13 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { catalog } from '@/data/catalog';
+import historicalLivestreams from '@/data/historical-livestreams.json';
+
+interface HistoricalManifest {
+  videoIds: string[];
+}
+
+const manifest: HistoricalManifest = historicalLivestreams as HistoricalManifest;
 import { CHANNEL, ROUTES } from '@/constants';
 import { SEO } from '@/components/common/SEO';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -11,13 +18,14 @@ import {
   getLiveBroadcasts,
   getUpcomingBroadcasts,
   getCompletedBroadcasts,
+  getHistoricalLivestreams,
 } from '@/utils/youtube';
 import { Radio, Clock, Play, User, ArrowRight } from 'lucide-react';
 
 const LIVE_SECTIONS = [
-  { key: 'live', title: 'Live Now', subtitle: 'Streams happening right now', empty: 'No live streams right now.' },
-  { key: 'upcoming', title: 'Upcoming', subtitle: 'Scheduled broadcasts', empty: 'No upcoming streams scheduled.' },
-  { key: 'completed', title: 'Past Streams', subtitle: 'Completed broadcasts & replays', empty: 'No past streams available.' },
+  { key: 'live', title: 'Live Now', subtitle: 'Streams happening right now', icon: <Radio className="w-5 h-5" />, emptyIcon: <Radio className="w-8 h-8" /> },
+  { key: 'upcoming', title: 'Upcoming', subtitle: 'Scheduled broadcasts', icon: <Clock className="w-5 h-5" />, emptyIcon: <Clock className="w-8 h-8" /> },
+  { key: 'completed', title: 'Previous Live Streams', subtitle: 'Completed broadcasts & replays', icon: <Play className="w-5 h-5" />, emptyIcon: <Play className="w-8 h-8" /> },
 ] as const;
 
 export default function Live() {
@@ -39,7 +47,51 @@ export default function Live() {
 
   const liveBroadcasts = getLiveBroadcasts(classified);
   const upcomingBroadcasts = getUpcomingBroadcasts(classified);
-  const completedBroadcasts = getCompletedBroadcasts(classified);
+  const classifiedCompleted = getCompletedBroadcasts(classified);
+
+  // Resolve historical manifest IDs against the catalog.
+  // These are completed livestreams that may lack liveStreamingDetails evidence.
+  const classifiedVideoIds = new Set(classified.map((b) => b.videoId));
+  const historicalCatalogVideos = catalog.videos.filter((v) =>
+    manifest.videoIds.includes(v.videoId),
+  );
+  const historicalResult = getHistoricalLivestreams(
+    manifest.videoIds,
+    historicalCatalogVideos,
+  );
+
+  // Merge: completed from classification + manifest-only IDs (not already classified).
+  const manifestCompletedVideos = historicalResult.videos.filter(
+    (v) => !classifiedVideoIds.has(v.videoId),
+  );
+  const allCompleted = [
+    ...classifiedCompleted.map((b) => ({
+      ...b,
+      source: 'classification' as const,
+    })),
+    ...manifestCompletedVideos.map((v) => ({
+      videoId: v.videoId,
+      title: v.title,
+      thumbnail: v.thumbnail,
+      publishedAt: v.publishedAt,
+      duration: v.duration,
+      state: 'completed' as const,
+      source: 'manifest' as const,
+    })),
+  ];
+
+  // Sort completed newest-first by publishedAt, deduplicate by videoId.
+  const completedBroadcasts = allCompleted
+    .reduce((acc, b) => {
+      if (!acc.some((existing) => existing.videoId === b.videoId)) {
+        acc.push(b);
+      }
+      return acc;
+    }, [] as typeof allCompleted)
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime(),
+    );
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
@@ -73,47 +125,57 @@ export default function Live() {
       </section>
 
       {LIVE_SECTIONS.map((section) => {
-        const broadcasts =
-          section.key === 'live'
-            ? liveBroadcasts
-            : section.key === 'upcoming'
-              ? upcomingBroadcasts
-              : completedBroadcasts;
+        let broadcasts: Array<{
+          videoId: string;
+          title: string;
+          thumbnail: string;
+          publishedAt: string;
+          duration?: string;
+          state: 'live' | 'upcoming' | 'completed';
+          scheduledStartTime?: string;
+          actualStartTime?: string;
+          actualEndTime?: string;
+          concurrentViewers?: string;
+        }>;
+
+        switch (section.key) {
+          case 'live':
+            broadcasts = liveBroadcasts;
+            break;
+          case 'upcoming':
+            broadcasts = upcomingBroadcasts;
+            break;
+          case 'completed':
+            broadcasts = completedBroadcasts;
+            break;
+          default:
+            broadcasts = [];
+        }
 
         return (
           <section key={section.key} aria-label={section.title}>
             <SectionHeading
               title={section.title}
               subtitle={section.subtitle}
-              icon={
-                section.key === 'live' ? (
-                  <Radio className="w-5 h-5" />
-                ) : section.key === 'upcoming' ? (
-                  <Clock className="w-5 h-5" />
-                ) : (
-                  <Play className="w-5 h-5" />
-                )
-              }
+              icon={section.icon}
             />
             {broadcasts.length === 0 ? (
               <EmptyState
-                title={section.empty}
+                title={
+                  section.key === 'live'
+                    ? 'No live streams right now'
+                    : section.key === 'upcoming'
+                      ? 'No upcoming streams scheduled'
+                      : 'No previous live streams found'
+                }
                 description={
                   section.key === 'live'
                     ? 'There are no active live streams at the moment. Check back soon.'
                     : section.key === 'upcoming'
                       ? 'There are no scheduled broadcasts at the moment.'
-                      : 'There are no completed broadcasts available yet.'
+                      : 'No verified historical livestream recordings have been identified yet. Check back later or add a verified video ID to the historical archive.'
                 }
-                icon={
-                  section.key === 'live' ? (
-                    <Radio className="w-8 h-8" />
-                  ) : section.key === 'upcoming' ? (
-                    <Clock className="w-8 h-8" />
-                  ) : (
-                    <Play className="w-8 h-8" />
-                  )
-                }
+                icon={section.emptyIcon}
               />
             ) : (
               <div
