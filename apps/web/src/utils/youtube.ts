@@ -35,3 +35,18 @@ export function isValidUrl(url: string): boolean {
     return false;
   }
 }
+
+/**
+ * Conservative Shorts classification.
+ * YouTube does not expose a universal `isShort` field, so we rely on the
+ * explicit `#shorts` marker in title or description. Duration alone is never
+ * sufficient to classify a video as a Short — this avoids misclassifying
+ * regular short-form uploads as Shorts.
+ */
+export function isConfirmedShort(video: { title: string; description: string }): boolean {
+  return /#shorts/i.test(video.title) || /#shorts/i.test(video.description);
+}
+
+export function getConfirmedShorts(videos: Array<{ title: string; description: string }>): Array<{ title: string; description: string }> {
+  return videos.filter(isConfirmedShort);
+}

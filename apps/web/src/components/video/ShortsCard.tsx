@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { getYouTubeThumbnailUrl, isValidVideoId } from '@/utils/youtube';
+import { formatRelativeDate, formatDuration } from '@/utils/date';
 import { Video } from '@/types';
+import { Clock } from 'lucide-react';
 
 interface ShortsCardProps {
   video: Video;
@@ -10,6 +12,7 @@ export function ShortsCard({ video }: ShortsCardProps) {
   const thumbnailUrl = isValidVideoId(video.videoId)
     ? getYouTubeThumbnailUrl(video.videoId)
     : '';
+  const duration = formatDuration(video.duration);
 
   return (
     <Link
@@ -30,6 +33,16 @@ export function ShortsCard({ video }: ShortsCardProps) {
         <h3 className="text-text-primary text-sm font-medium line-clamp-2 leading-snug">
           {video.title}
         </h3>
+        {duration && (
+          <div className="flex items-center gap-1.5 mt-2">
+            <span className="text-[10px] text-text-primary/90 font-medium bg-black/50 px-1.5 py-0.5 rounded backdrop-blur-sm">
+              <Clock className="w-3 h-3" /> {duration}
+            </span>
+            <span className="text-[10px] text-text-primary/70">
+              {formatRelativeDate(video.publishedAt)}
+            </span>
+          </div>
+        )}
       </div>
     </Link>
   );

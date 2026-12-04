@@ -1,9 +1,60 @@
-import { EmptyState } from '@/components/common/EmptyState';
-import { SEO } from '@/components/common/SEO';
+import { useState, useMemo, useEffect } from 'react';
+import { useCatalog, searchVideos, sortVideos } from '@/hooks/useCatalog';
+import { catalog } from '@/data/catalog';
+import { ShortsCard } from '@/components/video/ShortsCard';
+import { Button } from '@/components/common/Button';
+import { Search, Clock, ChevronDown, Smartphone } from 'lucide-react';
 import { CHANNEL } from '@/constants';
-import { Smartphone } from 'lucide-react';
+import { Spinner } from '@/components/common/Spinner';
+import { EmptyState } from '@/components/common/EmptyState';
+import { ErrorState } from '@/components/common/ErrorState';
+import { SEO } from '@/components/common/SEO';
+import { cn } from '@/utils/cn';
+import { isConfirmedShort } from '@/utils/youtube';
+
+const PAGE_SIZE = 12;
+
+const SORTS: Array<{ value: Parameters<typeof sortVideos>[1]; label: string }> = [
+  { value: 'date-desc', label: 'Newest first' },
+  { value: 'date-asc', label: 'Oldest first' },
+  { value: 'title-asc', label: 'Title A–Z' },
+  { value: 'title-desc', label: 'Title Z–A' },
+];
 
 export default function Shorts() {
+  const { loading = false, error } = useCatalog();
+
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState<Parameters<typeof sortVideos>[1]>(
+    'date-desc',
+  );
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  const confirmedShorts = useMemo(
+    () => catalog.videos.filter(isConfirmedShort),
+    [],
+  );
+
+  const filtered = useMemo(
+    () => searchVideos(searchQuery, confirmedShorts),
+    [searchQuery, confirmedShorts],
+  );
+  const sorted = useMemo(() => sortVideos(filtered, sortBy), [
+    filtered,
+    sortBy,
+  ]);
+
+  // Reset pagination whenever the result set changes.
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [searchQuery, sortBy]);
+
+  const visible = sorted.slice(0, visibleCount);
+  const hasMore = visibleCount < sorted.length;
+
+  if (loading) return <Spinner size="lg" />;
+  if (error) return <ErrorState title="Failed to load shorts" onRetry={() => window.location.reload()} />;
+
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       <SEO
@@ -11,15 +62,144 @@ export default function Shorts() {
         description={`Short-form videos from the ${CHANNEL.name} YouTube channel`}
         pathname="/shorts"
       />
-      <div>
-        <h1 className="font-display font-bold text-3xl text-text-primary mb-1">Shorts</h1>
-        <p className="text-text-secondary">Quick highlights from the {CHANNEL.name} channel</p>
+      <a
+        href="#shorts-library"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-primary focus:rounded"
+      >
+        Skip to shorts library
+      </a>
+
+      {/* Page hero */}
+      <section className="relative overflow-hidden rounded-2xl border border-line bg-card p-6 md:p-8 shadow-card">
+        <div className="absolute inset-0 bg-hero-glow pointer-events-none" aria-hidden="true" />
+        <div className="relative z-10 flex items-center justify-between gap-4 md:flex-row flex-col">
+          <div>
+            <h1 id="shorts-library" className="font-display font-bold text-3xl md:text-4xl text-text-primary mb-1 tracking-tight">
+              Shorts
+            </h1>
+            <p className="text-text-secondary">
+              Short-form vertical highlights from the {CHANNEL.name} channel
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-accent-soft flex items-center justify-center text-accent font-bold text-sm shadow-accent">
+              {sorted.length}
+            </div>
+            <p className="text-sm text-text-secondary text-right md:text-left whitespace-nowrap">
+              {sorted.length} short{sorted.length !== 1 ? 's' : ''}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Controls toolbar */}
+      <section className="surface p-5 md:p-6 flex flex-col lg:flex-row lg:items-center gap-4 shadow-card">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary/50" />
+          <input
+            type="search"
+            id="shorts-search"
+            placeholder="Search shorts by title or description..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setSearchQuery('');
+            }}
+            className={cn(
+              'w-full pl-10 pr-4 py-2.5 bg-primary border border-white/10 rounded-lg text-text-primary focus:outline-none focus:border-accent transition-colors text-sm',
+              searchQuery && 'bg-white/5',
+            )}
+          />
+          {searchQuery && (
+            <button
+              onClick={() => setSearchQuery('')}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-text-secondary/50 hover:text-text-primary transition-colors"
+              aria-label="Clear search"
+            >
+              <span className="w-4 h-4">✕</span>
+            </button>
+          )}
+        </div>
+
+        <div className="relative">
+          <Button
+            variant="outline"
+            onClick={() => {}}
+            className="min-w-[150px] justify-between text-sm"
+          >
+            <span>{sortLabel(sortBy)}</span>
+            <ChevronDown className="w-4 h-4 text-text-secondary/60" />
+          </Button>
+          {/* Sort dropdown */}
+          <div className="absolute -left-1/2 top-full mt-2 w-48 surface border border-line shadow-card z-20 rounded-lg">
+            {SORTS.map((s) => (
+              <button
+                key={s.value}
+                onClick={() => setSortBy(s.value)}
+                className={cn(
+                  'w-full text-left px-3 py-2.5 text-sm transition-colors border-b last:border-b-0',
+                  sortBy === s.value
+                    ? 'bg-accent text-primary'
+                    : 'text-text-secondary hover:bg-white/5 hover:text-text-primary',
+                )}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Result count */}
+      <div className="flex items-center gap-3 text-sm text-text-secondary">
+        <Clock className="w-4 h-4" />
+        <span>{sorted.length} matching</span>
+        {searchQuery && <span>for “{searchQuery}”</span>}
       </div>
-      <EmptyState
-        title="Shorts are coming soon"
-        description="This section is being prepared. Browse the full library in the meantime."
-        icon={<Smartphone className="w-8 h-8" />}
-      />
+
+      {confirmedShorts.length === 0 ? (
+        <EmptyState
+          title="No Shorts available yet"
+          description="Short-form highlights will appear here once available."
+          icon={<Smartphone className="w-8 h-8" />}
+        />
+      ) : sorted.length === 0 ? (
+        <EmptyState
+          title="No shorts found"
+          description={`No shorts match “${searchQuery}”. Try a different search term.`}
+          icon={<Clock className="w-8 h-8" />}
+        />
+      ) : (
+        <>
+          <div
+            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4"
+            aria-label="Shorts grid"
+          >
+            {visible.map((video) => (
+              <ShortsCard key={video.videoId} video={video} />
+            ))}
+          </div>
+          {hasMore && (
+            <div className="flex flex-col items-center gap-2 pt-4">
+              <Button
+                variant="primary"
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                className="w-full md:w-auto"
+              >
+                Load more shorts
+              </Button>
+              <span className="text-xs text-text-secondary">
+                Showing {visible.length} of {sorted.length}
+              </span>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
+}
+
+function sortLabel(value: Parameters<typeof sortVideos>[1]): string {
+  const found = SORTS.find((s) => s.value === value);
+  return found ? found.label : 'Sort';
 }

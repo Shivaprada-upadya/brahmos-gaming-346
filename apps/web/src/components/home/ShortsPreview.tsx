@@ -4,6 +4,7 @@ import { Video } from '@/types';
 import { EmptyState } from '@/components/common/EmptyState';
 import { Spinner } from '@/components/common/Spinner';
 import { ROUTES } from '@/constants';
+import { isConfirmedShort } from '@/utils/youtube';
 import { Smartphone } from 'lucide-react';
 
 interface ShortsPreviewProps {
@@ -17,10 +18,6 @@ interface ShortsPreviewProps {
  * explicitly contains the #shorts marker. We deliberately do NOT classify by
  * duration alone, to avoid misclassifying regular videos.
  */
-function isConfirmedShort(v: Video): boolean {
-  return /#shorts/i.test(v.title) || /#shorts/i.test(v.description);
-}
-
 export default function ShortsPreview({ videos, loading }: ShortsPreviewProps) {
   if (loading) return <Spinner size="lg" />;
 
