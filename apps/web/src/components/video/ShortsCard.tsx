@@ -34,16 +34,16 @@ export function ShortsCard({ video }: ShortsCardProps) {
         <h3 className="text-text-primary text-sm font-medium line-clamp-2 leading-snug">
           {video.title}
         </h3>
-        {duration && (
-          <div className="flex items-center gap-1.5 mt-2">
-            <span className="text-[10px] text-text-primary/90 font-medium bg-black/50 px-1.5 py-0.5 rounded backdrop-blur-sm">
-              <Clock className="w-3 h-3" /> {duration}
-            </span>
-            <span className="text-[10px] text-text-primary/70">
-              {formatRelativeDate(video.publishedAt)}
-            </span>
-          </div>
-        )}
+      {duration && (
+        <div className="flex items-center gap-2 mt-2">
+          <Badge variant="default" size="sm" className="flex items-center gap-1.5">
+            <Clock className="w-3 h-3" /> {duration}
+          </Badge>
+          <span className="text-[10px] text-text-primary/80">
+            {formatRelativeDate(video.publishedAt)}
+          </span>
+        </div>
+      )}
       </div>
     </Link>
   );

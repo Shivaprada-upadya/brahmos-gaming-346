@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
 import { catalog } from '@/data/catalog';
 import historicalLivestreams from '@/data/historical-livestreams.json';
 
@@ -118,7 +117,8 @@ export default function Live() {
               {liveBroadcasts.length}
             </div>
             <p className="text-sm text-text-secondary text-right md:text-left whitespace-nowrap">
-              {liveBroadcasts.length} live{liveBroadcasts.length !== 1 ? 's' : ''}
+              {liveBroadcasts.length} active
+              {liveBroadcasts.length !== 1 ? ' streams' : ' stream'}
             </p>
           </div>
         </div>
@@ -212,14 +212,14 @@ export default function Live() {
             Never miss a live stream — subscribe to {CHANNEL.name} on YouTube.
           </p>
         </div>
-        <Link
-          to={CHANNEL.youtubeUrl}
-          className="btn-primary flex items-center gap-2"
+        <a
+          href={CHANNEL.youtubeUrl}
           target="_blank"
           rel="noopener noreferrer"
+          className="btn-primary flex items-center gap-2"
         >
           <User className="w-4 h-4" /> Subscribe <ArrowRight className="w-4 h-4" />
-        </Link>
+        </a>
       </section>
     </div>
   );

@@ -26,7 +26,7 @@ export function VideoCard({ video }: VideoCardProps) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-end p-3">
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2.5">
             {duration && (
               <Badge variant="default" size="sm" className="flex items-center gap-1.5">
                 <Clock className="w-3 h-3" /> {duration}

@@ -2,16 +2,17 @@
 
 export const CHANNEL = {
   name: 'Brahmos Gaming',
-  handle: '@brahmosgaming346',
-  youtubeUrl: 'https://www.youtube.com/@brahmosgaming346',
+  handle: '@brahmosgaming3468',
+  youtubeUrl: 'https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw',
 } as const;
 
 export const YOUTUBE = {
   embedOrigin: 'https://www.youtube.com',
   embedUrl: (videoId: string) => `https://www.youtube.com/embed/${videoId}`,
   watchUrl: (videoId: string) => `https://www.youtube.com/watch?v=${videoId}`,
-  channelUrl: 'https://www.youtube.com/@brahmosgaming346',
-  subscribeUrl: 'https://www.youtube.com/@brahmosgaming346?sub_confirmation=1',
+  channelUrl: 'https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw',
+  subscribeUrl:
+    'https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw?sub_confirmation=1',
 } as const;
 
 export const ROUTES = {
