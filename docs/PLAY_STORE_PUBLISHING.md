@@ -1,4 +1,4 @@
-# Play Store Publishing — Brahmos Gaming (Future, Phase 6)
+# Play Store Publishing — Brahmos Gaming 346 (Future, Phase 6)
 
 This phase begins only after the website and Android application are complete and tested.
 
@@ -6,7 +6,7 @@ This phase begins only after the website and Android application are complete an
 
 - Configure package identifier (reverse-domain style, e.g. com.brahmosgaming.app)
 - Configure app version and version code
-- Create app icon (original Brahmos Gaming identity)
+- Create app icon (original Brahmos Gaming 346 identity)
 - Create splash screen
 - Generate signed Android App Bundle (`.aab`)
 - Configure Play App Signing

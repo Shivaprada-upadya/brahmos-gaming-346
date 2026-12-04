@@ -19,7 +19,7 @@ export default function FinalCTA() {
             Never miss an upload
           </h2>
           <p className="text-text-secondary text-base md:text-lg mb-8 max-w-xl mx-auto">
-            Subscribe on YouTube to get every new Brahmos Gaming video as soon
+            Subscribe on YouTube to get every new Brahmos Gaming 346 video as soon
             as it drops.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">

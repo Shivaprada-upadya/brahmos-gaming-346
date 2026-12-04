@@ -21,12 +21,13 @@ export default function Footer() {
                 BG
               </span>
               <span className="font-display font-bold text-lg tracking-tight">
-                Brahmos<span className="text-accent">.</span>
+                Brahmos Gaming 346
               </span>
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed max-w-sm">
-              A premium fan platform to discover and watch videos from the Brahmos
-              Gaming YouTube channel. All content is hosted by YouTube.
+              A premium fan platform to discover and watch videos from the
+              Brahmos Gaming 346 YouTube channel. All content is hosted by
+              YouTube.
             </p>
             <a
               href={YOUTUBE.subscribeUrl}
@@ -84,7 +85,8 @@ export default function Footer() {
 
         <div className="border-t border-line pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-[11px] text-text-tertiary text-center md:text-left">
-            © {new Date().getFullYear()} Brahmos Gaming. Fan platform. Videos hosted by YouTube.
+            © {new Date().getFullYear()} Brahmos Gaming 346. Fan platform.
+            Videos hosted by YouTube.
           </p>
           <p className="text-[11px] text-text-tertiary">
             No videos are downloaded, rehosted, or created.

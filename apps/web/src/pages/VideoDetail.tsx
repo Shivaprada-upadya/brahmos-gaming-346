@@ -37,7 +37,7 @@ export default function VideoDetail() {
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
       <SEO
         title={video.title}
-        description={video.description || `Watch ${video.title} by Brahmos Gaming`}
+        description={video.description || `Watch ${video.title} by Brahmos Gaming 346`}
         pathname={`/videos/${video.videoId}`}
         type="video"
         videoId={video.videoId}
@@ -56,14 +56,14 @@ export default function VideoDetail() {
         <div className="p-6">
           <div className="flex items-start gap-3 mb-4">
             <span className="text-accent text-xs font-bold uppercase tracking-wider mt-0.5">
-              Brahmos Gaming
+              Brahmos Gaming 346
             </span>
           </div>
           <h1 className="font-display font-bold text-2xl text-text-primary mb-3 leading-tight">
             {video.title}
           </h1>
           <p className="text-text-secondary text-sm mb-6">
-            {formatRelativeDate(video.publishedAt)} • Brahmos Gaming
+            {formatRelativeDate(video.publishedAt)} • Brahmos Gaming 346
           </p>
           <div className="flex flex-wrap items-center gap-4 mb-6">
             <button

@@ -1,7 +1,7 @@
-// Shared constants — Brahmos Gaming
+// Shared constants — Brahmos Gaming 346
 
 export const CHANNEL = {
-  name: 'Brahmos Gaming',
+  name: 'Brahmos Gaming 346',
   handle: '@brahmosgaming3468',
   youtubeUrl: 'https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw',
 } as const;

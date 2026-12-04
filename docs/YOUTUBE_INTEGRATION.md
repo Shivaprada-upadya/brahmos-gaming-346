@@ -1,11 +1,11 @@
-# YouTube Integration — Brahmos Gaming
+# YouTube Integration — Brahmos Gaming 346
 
 ## Channel
 
 - URL: https://www.youtube.com/@brahmosgaming3468
 - Handle: @brahmosgaming3468
 - Channel ID: `UCeFRX2ACldJRkNuqKImNbIw`
-- Name: Brahmos Gaming346
+- Name: Brahmos Gaming 346
 
 ## Content source
 

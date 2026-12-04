@@ -1,4 +1,21 @@
-# Changelog — Brahmos Gaming
+# Changelog — Brahmos Gaming 346
+
+## 0.0.16 — 2026-12-04 — Phase 9: Complete brand name update to Brahmos Gaming 346
+
+- Standardized all user-facing brand references to "Brahmos Gaming 346" (was: "Brahmos", "Brahmos Gaming", "Brahmos Gaming 346" mixed).
+- `packages/shared/constants/index.ts` — `CHANNEL.name` → `'Brahmos Gaming 346'`; handle and channel-ID URLs unchanged.
+- `components/layout/Header.tsx` — aria-label + logo text → "Brahmos Gaming 346".
+- `components/layout/Footer.tsx` — logo text, description, copyright → "Brahmos Gaming 346".
+- `components/home/Hero.tsx` — brand badge + description → "Brahmos Gaming 346".
+- `components/home/BrandIntro.tsx` — heading → "About Brahmos Gaming 346".
+- `components/home/FeaturedVideos.tsx`, `LatestVideos.tsx`, `LibraryPreview.tsx` — empty-state/descriptions → "Brahmos Gaming 346".
+- `pages/About.tsx`, `Privacy.tsx`, `Playlists.tsx`, `NotFound.tsx`, `VideoDetail.tsx` — SEO descriptions, headings, body text, brand badge → "Brahmos Gaming 346".
+- `components/common/SEO.tsx` — document.title suffix + og:site_name → "Brahmos Gaming 346".
+- `apps/web/index.html` — title, og:site_name, og:title, description, og:description → "Brahmos Gaming 346".
+- `package.json` — description → "Brahmos Gaming 346"; `.env.example` — comment → "Brahmos Gaming 346".
+- `docs/` — title headers + brand references updated across ARCHITECTURE, DATABASE_DESIGN, DESIGN_AUDIT, DEPLOYMENT, TESTING, SECURITY, PLAY_STORE_PUBLISHING, PROJECT_OVERVIEW, REQUIREMENTS, YOUTUBE_INTEGRATION.
+- Catalog (`catalog.json`) intentionally NOT modified — actual YouTube video metadata preserved (111 videos).
+- Verification: lint 0 errors, typecheck 0 error, tests passing, validate catalog 111 videos, build success, `git diff --check` clean.
 
 ## 0.0.15 — 2026-12-04 — Phase 8: Production bug fixes, subscribe URL correction & responsive design polish
 

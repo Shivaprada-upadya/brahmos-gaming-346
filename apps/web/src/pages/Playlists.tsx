@@ -31,7 +31,7 @@ export default function Playlists() {
         <div className="flex flex-col items-center justify-center py-16 text-center">
           <EmptyState
             title="No playlists available"
-            description="No public playlists are currently available from the Brahmos Gaming channel."
+            description="No public playlists are currently available from the Brahmos Gaming 346 channel."
           />
           <div className="mt-8">
             <Button

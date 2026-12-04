@@ -1,8 +1,8 @@
-# Project Overview — Brahmos Gaming
+# Project Overview — Brahmos Gaming 346
 
 ## Purpose
 
-Revive the existing Brahmos Gaming YouTube channel (@brahmosgaming346) with a branded, premium gaming content platform where visitors can discover and watch the channel's existing videos.
+Revive the existing Brahmos Gaming 346 YouTube channel (@brahmosgaming3468) with a branded, premium gaming content platform where visitors can discover and watch the channel's existing videos.
 
 ## Primary objective
 
@@ -14,7 +14,7 @@ The existing YouTube channel is the only video content source. No new videos, ar
 
 ## Brand
 
-- Name: Brahmos Gaming
+- Name: Brahmos Gaming 346
 - Tagline: PLAY. WATCH. RECONNECT.
 - Backgrounds: #090B10 (primary), #121722 (secondary), #171D28 (card)
 - Accent: #E63946 (red)

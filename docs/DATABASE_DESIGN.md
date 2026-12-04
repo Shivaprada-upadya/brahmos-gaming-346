@@ -1,4 +1,4 @@
-# Database Design — Brahmos Gaming
+# Database Design — Brahmos Gaming 346
 
 ## Decision: no database in MVP
 
@@ -13,9 +13,9 @@ Structure:
 ```json
 {
   "channel": {
-    "name": "Brahmos Gaming",
-    "handle": "@brahmosgaming346",
-    "youtubeUrl": "https://www.youtube.com/@brahmosgaming346"
+    "name": "Brahmos Gaming 346",
+    "handle": "@brahmosgaming3468",
+    "youtubeUrl": "https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw"
   },
   "videos": [
     {

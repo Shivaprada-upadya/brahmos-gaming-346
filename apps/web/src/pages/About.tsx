@@ -9,13 +9,13 @@ export default function About() {
     <div className="max-w-2xl mx-auto px-4 py-8 space-y-8">
       <SEO
         title="About"
-        description="Learn about Brahmos Gaming, a fan platform to discover and watch existing videos from the Brahmos Gaming YouTube channel."
+        description="Learn about Brahmos Gaming 346, a fan platform to discover and watch existing videos from the Brahmos Gaming 346 YouTube channel."
         pathname="/about"
       />
       <Card>
-        <SectionHeading title="About Brahmos Gaming" />
+        <SectionHeading title="About Brahmos Gaming 346" />
         <p className="text-text-secondary text-lg leading-relaxed mb-6">
-          Brahmos Gaming is a fan platform dedicated to the Brahmos Gaming
+          Brahmos Gaming 346 is a fan platform dedicated to the Brahmos Gaming 346
           YouTube channel. Discover and watch existing videos from the channel
           in a clean, organized, and distraction-free environment.
         </p>
@@ -30,7 +30,7 @@ export default function About() {
         <SectionHeading title="Visit the YouTube Channel" />
         <p className="text-text-secondary mb-6">
           Watch videos directly on YouTube and subscribe to stay updated with
-          new uploads from Brahmos Gaming.
+          new uploads from Brahmos Gaming 346.
         </p>
         <div className="flex gap-3">
           <Button

@@ -20,7 +20,7 @@ export default function Hero() {
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft text-accent text-xs font-bold tracking-wider uppercase mb-6 border border-accent/20">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Brahmos Gaming
+            Brahmos Gaming 346
           </span>
           <h1 className="font-display font-extrabold text-display-lg md:text-display text-text-primary mb-6 leading-[1.05]">
             Play. Watch.
@@ -28,7 +28,7 @@ export default function Hero() {
             <span className="text-accent">Reconnect.</span>
           </h1>
           <p className="text-text-secondary text-lg md:text-xl mb-9 max-w-xl leading-relaxed">
-            Your destination for gaming content from the Brahmos Gaming YouTube
+            Your destination for gaming content from the Brahmos Gaming 346 YouTube
             channel — Free Fire highlights, montages and more, all in one place.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">

@@ -22,7 +22,7 @@ export function SEO({
   const ogImage = image || `${baseUrl}/og-default.png`;
 
   useEffect(() => {
-    document.title = `${title} | Brahmos Gaming`;
+    document.title = `${title} | Brahmos Gaming 346`;
 
     const setMeta = (name: string, content: string) => {
       let el = document.querySelector(`meta[name="${name}"]`);
@@ -53,7 +53,7 @@ export function SEO({
     setProperty('og:title', title);
     setProperty('og:description', description);
     setProperty('og:image', ogImage);
-    setProperty('og:site_name', 'Brahmos Gaming');
+    setProperty('og:site_name', 'Brahmos Gaming 346');
 
     setProperty('twitter:card', 'summary_large_image');
     setProperty('twitter:title', title);

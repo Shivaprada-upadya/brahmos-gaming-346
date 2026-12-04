@@ -202,7 +202,7 @@ export default function Videos() {
           description={
             searchQuery
               ? `No videos match “${searchQuery}”. Try a different search term.`
-              : 'The Brahmos Gaming channel has no public videos available at the moment.'
+              : 'The Brahmos Gaming 346 channel has no public videos available at the moment.'
           }
           icon={<Clock className="w-8 h-8" />}
         />

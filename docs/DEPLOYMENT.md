@@ -1,4 +1,4 @@
-# Deployment — Brahmos Gaming Website
+# Deployment — Brahmos Gaming 346 Website
 
 ## Provider
 

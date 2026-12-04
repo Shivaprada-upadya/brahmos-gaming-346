@@ -1,4 +1,4 @@
-// Catalog validation script — Brahmos Gaming
+// Catalog validation script — Brahmos Gaming 346
 // Phase 2 deliverable. Validates apps/web/src/data/catalog.json.
 
 const fs = require('fs');

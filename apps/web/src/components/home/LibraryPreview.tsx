@@ -17,7 +17,7 @@ export default function LibraryPreview({ videos, loading }: LibraryPreviewProps)
     return (
       <EmptyState
         title="Video library is empty"
-        description="No videos are currently available from the Brahmos Gaming channel."
+        description="No videos are currently available from the Brahmos Gaming 346 channel."
       />
     );
   }

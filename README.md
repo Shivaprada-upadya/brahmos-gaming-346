@@ -1,12 +1,12 @@
-# Brahmos Gaming
+# Brahmos Gaming 346
 
-Fan platform for the Brahmos Gaming YouTube channel: https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw
+Fan platform for the Brahmos Gaming 346 YouTube channel: https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw
 
 A premium, responsive website where visitors can discover and watch existing videos from the channel. YouTube remains the original and only video hosting provider. No videos are downloaded, rehosted, or created.
 
 ## Mission
 
-Revive the Brahmos Gaming YouTube channel with a branded discovery platform:
+Revive the Brahmos Gaming 346 YouTube channel with a branded discovery platform:
 
 1. Premium responsive gaming website (Phase 1-4)
 2. Connected Android application (Phase 5, after the website is complete)

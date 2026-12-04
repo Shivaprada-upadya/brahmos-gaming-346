@@ -2,7 +2,7 @@
   "name": "brahmos-gaming",
   "private": true,
   "version": "0.0.1",
-  "description": "Brahmos Gaming - branded platform to discover and watch existing videos from the Brahmos Gaming YouTube channel",
+  "description": "Brahmos Gaming 346 - branded platform to discover and watch existing videos from the Brahmos Gaming 346 YouTube channel",
   "workspaces": [
     "apps/web"
   ],

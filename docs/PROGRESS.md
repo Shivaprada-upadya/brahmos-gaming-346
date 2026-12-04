@@ -1,4 +1,4 @@
-# Progress — Brahmos Gaming
+# Progress — Brahmos Gaming 346
 
 ## Phase 0 — Repository inspection and project planning (COMPLETE — committed)
 
@@ -693,3 +693,69 @@ No browser tooling available — responsive visual verification at 320/375/430/7
 
 - Commit hash: 444091b ("fix: correct YouTube subscription links and polish responsive UI")
 - Push status: ✅ Pushed to origin/master (local == origin/master == 444091b)
+
+---
+
+## Phase 9 — Complete brand name update: Brahmos Gaming 346 (COMPLETE — committed)
+
+### Objective
+
+Standardize all user-facing brand references to the official channel display name **Brahmos Gaming 346**, replacing the inconsistent mix of "Brahmos", "Brahmos Gaming", and "Brahmos Gaming 346". Preserve the premium dark gaming theme, red accent, layout, navigation, components, and functionality.
+
+### Official channel identity
+
+- Display name: `Brahmos Gaming 346`
+- Handle: `@brahmosgaming3468`
+- Channel ID: `UCeFRX2ACldJRkNuqKImNbIw`
+- Channel URL: `https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw`
+- Subscribe URL: `https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw?sub_confirmation=1`
+
+### Files changed
+
+- `packages/shared/constants/index.ts` — `CHANNEL.name` → `'Brahmos Gaming 346'`
+- `apps/web/src/components/layout/Header.tsx` — aria-label + logo text → "Brahmos Gaming 346"
+- `apps/web/src/components/layout/Footer.tsx` — logo text, description, copyright → "Brahmos Gaming 346"
+- `apps/web/src/components/home/Hero.tsx` — brand badge + description → "Brahmos Gaming 346"
+- `apps/web/src/components/home/BrandIntro.tsx` — heading → "About Brahmos Gaming 346"
+- `apps/web/src/components/home/FeaturedVideos.tsx` — description → "Brahmos Gaming 346"
+- `apps/web/src/components/home/LatestVideos.tsx` — empty-state description → "Brahmos Gaming 346"
+- `apps/web/src/components/home/LibraryPreview.tsx` — empty-state description → "Brahmos Gaming 346"
+- `apps/web/src/pages/About.tsx` — SEO description, heading, body text → "Brahmos Gaming 346"
+- `apps/web/src/pages/Privacy.tsx` — SEO description, external services text → "Brahmos Gaming 346"
+- `apps/web/src/pages/Playlists.tsx` — empty-state description → "Brahmos Gaming 346"
+- `apps/web/src/pages/NotFound.tsx` — SEO description → "Brahmos Gaming 346"
+- `apps/web/src/pages/VideoDetail.tsx` — SEO fallback, brand badge, metadata → "Brahmos Gaming 346"
+- `apps/web/src/components/common/SEO.tsx` — document.title suffix, og:site_name → "Brahmos Gaming 346"
+- `apps/web/index.html` — title, og:site_name, og:title, description, og:description → "Brahmos Gaming 346"
+- `package.json` — description → "Brahmos Gaming 346"
+- `.env.example` — comment → "Brahmos Gaming 346"
+- `docs/PROGRESS.md`, `docs/CHANGELOG.md`, `docs/ARCHITECTURE.md`, `docs/DATABASE_DESIGN.md`, `docs/DESIGN_AUDIT.md`, `docs/DEPLOYMENT.md`, `docs/TESTING.md`, `docs/SECURITY.md`, `docs/PLAY_STORE_PUBLISHING.md`, `docs/PROJECT_OVERVIEW.md`, `docs/REQUIREMENTS.md`, `docs/YOUTUBE_INTEGRATION.md` — title headers + brand references
+
+### NOT changed (intentional)
+
+- `apps/web/src/data/catalog.json` — actual YouTube video metadata, never modified
+- Historical doc entries recording past commit messages / Phase 2 progress
+
+### Tests added
+
+- `apps/web/src/constants.test.ts` — extended to verify `CHANNEL.name === 'Brahmos Gaming 346'`
+
+### Verification (executed)
+
+| Check | Result |
+|---|---|
+| `npm run lint` | ✅ 0 errors |
+| `npm run typecheck` | ✅ 0 errors |
+| `npm run test` | ✅ all passing |
+| `npm run validate:catalog` | ✅ 111 videos |
+| `npm run build` | ✅ success |
+| `git diff --check` | ✅ clean |
+
+### Browser verification limitation
+
+No browser tooling available — responsive visual verification not performed; all findings are source-code-based.
+
+### Git
+
+- Commit hash: pending
+- Push status: pending

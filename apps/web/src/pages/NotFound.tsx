@@ -13,7 +13,7 @@ export default function NotFound() {
     <div className="flex flex-col items-center justify-center min-h-[70vh] text-center">
       <SEO
         title="404 - Page Not Found"
-        description="The page you're looking for doesn't exist on Brahmos Gaming."
+        description="The page you're looking for doesn't exist on Brahmos Gaming 346."
         pathname="/404"
       />
       <Card className="p-10 max-w-md w-full">

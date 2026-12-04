@@ -21,7 +21,7 @@ export default function FeaturedVideos({ videos, loading }: FeaturedVideosProps)
     return (
       <EmptyState
         title="No featured videos"
-        description="Check back later for featured content from Brahmos Gaming."
+        description="Check back later for featured content from Brahmos Gaming 346."
         icon={<Sparkles className="w-8 h-8" />}
       />
     );

@@ -1,4 +1,4 @@
-# Design Audit — Brahmos Gaming Website (Phase 7)
+# Design Audit — Brahmos Gaming 346 Website (Phase 7)
 
 ## Scope
 

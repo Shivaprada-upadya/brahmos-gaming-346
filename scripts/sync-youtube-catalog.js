@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * sync-youtube-catalog.js — Brahmos Gaming
+ * sync-youtube-catalog.js — Brahmos Gaming 346
  *
  * Build-time synchronization of the COMPLETE public YouTube video catalog using
  * the YouTube Data API v3. Generates apps/web/src/data/catalog.json before the

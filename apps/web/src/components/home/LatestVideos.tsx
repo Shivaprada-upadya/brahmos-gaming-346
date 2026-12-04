@@ -22,7 +22,7 @@ export default function LatestVideos({ videos, loading }: LatestVideosProps) {
     return (
       <EmptyState
         title="No videos yet"
-        description="The Brahmos Gaming channel has no public videos available at the moment."
+        description="The Brahmos Gaming 346 channel has no public videos available at the moment."
         icon={<Clock className="w-8 h-8" />}
       />
     );

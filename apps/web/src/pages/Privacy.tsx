@@ -8,7 +8,7 @@ export default function Privacy() {
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
       <SEO
         title="Privacy Policy"
-        description="Privacy policy for Brahmos Gaming - YouTube embedded content, external services, analytics, cookies, and contact information."
+        description="Privacy policy for Brahmos Gaming 346 - YouTube embedded content, external services, analytics, cookies, and contact information."
         pathname="/privacy"
       />
       <SectionHeading title="Privacy Policy" />
@@ -25,7 +25,7 @@ export default function Privacy() {
       <Card>
         <h2 className="font-medium text-text-primary text-lg mb-2">2. External Services</h2>
         <p className="text-text-secondary leading-relaxed mb-4">
-          We link to the Brahmos Gaming YouTube channel
+          We link to the Brahmos Gaming 346 YouTube channel
           ({CHANNEL.youtubeUrl}) and provide a subscribe action. These are
           external services governed by their own privacy policies.
         </p>

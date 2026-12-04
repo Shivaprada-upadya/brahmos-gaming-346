@@ -9,6 +9,10 @@ describe('YouTube canonical channel URL', () => {
     expect(CHANNEL.handle).toBe('@brahmosgaming3468');
   });
 
+  it('CHANNEL.name is the official display name', () => {
+    expect(CHANNEL.name).toBe('Brahmos Gaming 346');
+  });
+
   it('CHANNEL.youtubeUrl uses the permanent channel ID', () => {
     expect(CHANNEL.youtubeUrl).toBe(CORRECT_CHANNEL_URL);
   });

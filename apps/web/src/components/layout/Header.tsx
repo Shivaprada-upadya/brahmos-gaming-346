@@ -40,13 +40,13 @@ export default function Header() {
           to={ROUTES.home}
           className="flex items-center gap-2.5 shrink-0"
           onClick={() => setIsMenuOpen(false)}
-          aria-label="Brahmos Gaming — home"
+          aria-label="Brahmos Gaming 346 — home"
         >
           <span className="w-9 h-9 rounded-lg flex items-center justify-center bg-accent text-primary font-display font-extrabold text-sm tracking-tighter shadow-accent">
             BG
           </span>
           <span className="font-display font-bold text-lg tracking-tight hidden xs:inline sm:inline">
-            Brahmos<span className="text-accent">.</span>
+            Brahmos Gaming 346
           </span>
         </Link>
 

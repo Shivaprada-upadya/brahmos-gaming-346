@@ -1,4 +1,4 @@
-# Requirements — Brahmos Gaming Website
+# Requirements — Brahmos Gaming 346 Website
 
 ## Source of truth
 
