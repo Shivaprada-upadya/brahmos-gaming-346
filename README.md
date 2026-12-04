@@ -1,6 +1,6 @@
 # Brahmos Gaming 346
 
-Fan platform for the Brahmos Gaming 346 YouTube channel: https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw
+Official website for the Brahmos Gaming 346 YouTube channel: https://www.youtube.com/channel/UCeFRX2ACldJRkNuqKImNbIw
 
 A premium, responsive website where visitors can discover and watch existing videos from the channel. YouTube remains the original and only video hosting provider. No videos are downloaded, rehosted, or created.
 

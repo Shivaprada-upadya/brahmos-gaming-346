@@ -25,7 +25,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-text-secondary text-sm leading-relaxed max-w-sm">
-              A premium fan platform to discover and watch videos from the
+              A premium gaming website to discover and watch videos from the
               Brahmos Gaming 346 YouTube channel. All content is hosted by
               YouTube.
             </p>
@@ -85,7 +85,7 @@ export default function Footer() {
 
         <div className="border-t border-line pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-[11px] text-text-tertiary text-center md:text-left">
-            © {new Date().getFullYear()} Brahmos Gaming 346. Fan platform.
+            © {new Date().getFullYear()} Brahmos Gaming 346. Official website.
             Videos hosted by YouTube.
           </p>
           <p className="text-[11px] text-text-tertiary">
