@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { getYouTubeThumbnailUrl, isValidVideoId, formatBroadcastTime } from '@/utils/youtube';
 import { Video } from '@/types';
 import { Clock, Play, RefreshCw } from 'lucide-react';
+import { Badge } from '@/components/common';
 
 interface BroadcastCardProps {
   video: Video;
@@ -13,24 +14,24 @@ interface BroadcastCardProps {
 
 interface StateConfig {
   label: string;
-  color: string;
+  variant: 'default' | 'accent' | 'ghost' | 'outline';
   icon: React.ReactElement;
 }
 
 const STATE_CONFIG: Record<'live' | 'upcoming' | 'completed', StateConfig> = {
   live: {
     label: 'LIVE NOW',
-    color: 'bg-accent text-primary',
+    variant: 'accent',
     icon: <Play className="w-3 h-3" />,
   },
   upcoming: {
     label: 'UPCOMING',
-    color: 'bg-white/10 text-text-secondary border border-white/20',
+    variant: 'ghost',
     icon: <RefreshCw className="w-3 h-3" />,
   },
   completed: {
     label: 'REPLAY',
-    color: 'bg-text-tertiary/20 text-text-tertiary',
+    variant: 'default',
     icon: <Play className="w-3 h-3" />,
   },
 };
@@ -71,9 +72,9 @@ export function BroadcastCard({
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
       <div className="absolute top-3 left-3 flex items-center gap-2">
         <span className={`w-2 h-2 rounded-full ${state === 'live' ? 'bg-accent animate-pulse' : 'bg-text-tertiary'}`} aria-hidden="true" />
-        <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${stateConfig.color}`}>
+        <Badge variant={stateConfig.variant} size="sm">
           {stateConfig.icon} {stateConfig.label}
-        </span>
+        </Badge>
       </div>
       <div className="absolute bottom-0 left-0 right-0 p-4">
         <h3 className="text-text-primary text-sm font-medium line-clamp-2 leading-snug mb-2">

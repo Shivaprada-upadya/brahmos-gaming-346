@@ -3,6 +3,7 @@ import { getYouTubeThumbnailUrl, isValidVideoId } from '@/utils/youtube';
 import { formatRelativeDate, formatDuration } from '@/utils/date';
 import { Video } from '@/types';
 import { Clock } from 'lucide-react';
+import { Badge } from '@/components/common';
 
 interface ShortsCardProps {
   video: Video;
@@ -26,9 +27,9 @@ export function ShortsCard({ video }: ShortsCardProps) {
         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-smooth"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/30" />
-      <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-accent text-primary text-[10px] font-bold uppercase tracking-wider">
+      <Badge variant="accent" className="absolute top-2 left-2 z-10">
         Short
-      </span>
+      </Badge>
       <div className="absolute inset-x-0 bottom-0 p-3">
         <h3 className="text-text-primary text-sm font-medium line-clamp-2 leading-snug">
           {video.title}

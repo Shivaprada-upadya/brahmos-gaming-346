@@ -1,6 +1,7 @@
 import { YOUTUBE } from '@/constants';
 import { Button } from '@/components/common/Button';
 import { Card } from '@/components/common/Card';
+import { SectionHeading } from '@/components/common/SectionHeading';
 import { SEO } from '@/components/common/SEO';
 
 export default function About() {
@@ -12,7 +13,7 @@ export default function About() {
         pathname="/about"
       />
       <Card>
-        <h1 className="font-display font-bold text-3xl text-text-primary mb-4">About Brahmos Gaming</h1>
+        <SectionHeading title="About Brahmos Gaming" />
         <p className="text-text-secondary text-lg leading-relaxed mb-6">
           Brahmos Gaming is a fan platform dedicated to the Brahmos Gaming
           YouTube channel. Discover and watch existing videos from the channel
@@ -25,8 +26,8 @@ export default function About() {
         </p>
       </Card>
 
-      <Card className="bg-accent/10 border-accent/20">
-        <h2 className="font-display font-bold text-xl text-text-primary mb-4">Visit the YouTube Channel</h2>
+      <Card variant="accent">
+        <SectionHeading title="Visit the YouTube Channel" />
         <p className="text-text-secondary mb-6">
           Watch videos directly on YouTube and subscribe to stay updated with
           new uploads from Brahmos Gaming.

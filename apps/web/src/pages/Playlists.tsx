@@ -1,5 +1,7 @@
-import { CHANNEL } from '@/constants';
+import { CHANNEL, YOUTUBE } from '@/constants';
+import { Button } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
+import { SectionHeading } from '@/components/common/SectionHeading';
 import { SEO } from '@/components/common/SEO';
 
 export default function Playlists() {
@@ -18,20 +20,28 @@ export default function Playlists() {
         description={`Browse public playlists from the ${CHANNEL.name} YouTube channel`}
         pathname="/playlists"
       />
-      <div>
-        <h1 className="font-display font-bold text-3xl text-text-primary mb-1">
-          Playlists
-        </h1>
-        <p className="text-text-secondary">
-          Browse public playlists from the {CHANNEL.name} YouTube channel.
-        </p>
-      </div>
+      <SectionHeading
+        title="Playlists"
+        subtitle={`Browse public playlists from the ${CHANNEL.name} YouTube channel`}
+        href={YOUTUBE.channelUrl}
+        linkLabel="Browse on YouTube"
+      />
 
       {playlists.length === 0 ? (
-        <EmptyState
-          title="No playlists available"
-          description="No public playlists are currently available from the Brahmos Gaming channel."
-        />
+        <div className="flex flex-col items-center justify-center py-16 text-center">
+          <EmptyState
+            title="No playlists available"
+            description="No public playlists are currently available from the Brahmos Gaming channel."
+          />
+          <div className="mt-8">
+            <Button
+              variant="outline"
+              onClick={() => window.open(YOUTUBE.channelUrl, '_blank')}
+            >
+              Browse channel on YouTube
+            </Button>
+          </div>
+        </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Playlists grid">
           {playlists.map((playlist) => (

@@ -5,12 +5,14 @@ interface CardProps {
   children: ReactNode;
   className?: string;
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  variant?: 'default' | 'accent';
 }
 
 export function Card({
   children,
   className,
   padding = 'md',
+  variant = 'default',
 }: CardProps) {
   const paddingClasses = {
     none: '',
@@ -19,10 +21,16 @@ export function Card({
     lg: 'p-8',
   };
 
+  const variantClasses = {
+    default: 'bg-card border border-white/10',
+    accent: 'bg-accent/10 border-accent/20',
+  };
+
   return (
     <div
       className={cn(
-        'bg-card border border-white/10 rounded-xl',
+        variantClasses[variant],
+        'rounded-xl',
         paddingClasses[padding],
         className,
       )}

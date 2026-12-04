@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { getYouTubeThumbnailUrl, isValidVideoId } from '@/utils/youtube';
 import { formatRelativeDate, formatDuration } from '@/utils/date';
 import { Card } from '@/components/common/Card';
+import { Badge } from '@/components/common';
 import { Video } from '@/types';
 import { Clock } from 'lucide-react';
 
@@ -27,9 +28,9 @@ export function VideoCard({ video }: VideoCardProps) {
         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-end p-3">
           <div className="flex items-center gap-1.5">
             {duration && (
-              <span className="text-[10px] text-text-primary/90 font-medium bg-black/40 px-1.5 py-0.5 rounded">
+              <Badge variant="default" size="sm" className="flex items-center gap-1.5">
                 <Clock className="w-3 h-3" /> {duration}
-              </span>
+              </Badge>
             )}
             <span className="text-[10px] text-text-primary font-medium">
               {formatRelativeDate(video.publishedAt)}
