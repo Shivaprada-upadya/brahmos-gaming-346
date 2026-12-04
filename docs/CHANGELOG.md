@@ -1,5 +1,16 @@
 # Changelog — Brahmos Gaming 346
 
+## 0.0.17 — 2026-12-04 — Brand ownership clarification: remove fan-platform terminology
+
+- Removed all "fan platform"/"fan page"/"fan-made"/"unofficial" terminology from user-facing content.
+- `README.md` — "Fan platform" → "Official website".
+- `components/layout/Footer.tsx` — "fan platform" → "gaming website"; copyright "Fan platform." → "Official website."
+- `pages/About.tsx` — "fan platform" → "official gaming website"; SEO description updated.
+- `src/constants.test.ts` — added 6 tests preventing fan/fan-platform/unofficial/community-platform terminology from returning in source code (14 tests total).
+- Catalog (`catalog.json`) intentionally NOT modified — actual YouTube video metadata preserved (111 videos).
+- Verification: lint 0 errors, typecheck 0 errors, tests 67/67 passing, validate catalog 111 videos, build success, `git diff --check` clean.
+- Commit: `7599d10` ("brand: remove fan-platform terminology, clarify official ownership"), pushed to origin/master.
+
 ## 0.0.16 — 2026-12-04 — Phase 9: Complete brand name update to Brahmos Gaming 346
 
 - Standardized all user-facing brand references to "Brahmos Gaming 346" (was: "Brahmos", "Brahmos Gaming", "Brahmos Gaming 346" mixed).

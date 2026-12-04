@@ -757,5 +757,14 @@ No browser tooling available — responsive visual verification not performed; a
 
 ### Git
 
-- Commit hash: pending
-- Push status: pending
+- Commit hash: 7599d10 ("brand: remove fan-platform terminology, clarify official ownership")
+- Push status: ✅ Pushed to origin/master (local == origin/master == 7599d10)
+
+### Brand ownership correction (COMPLETE)
+
+Removed all "fan platform"/"fan page"/"fan-made"/"unofficial" terminology from user-facing content:
+
+- `README.md` — "Fan platform" → "Official website"
+- `apps/web/src/components/layout/Footer.tsx` — "fan platform" → "gaming website"; copyright "Fan platform." → "Official website."
+- `apps/web/src/pages/About.tsx` — "fan platform" → "official gaming website"; SEO description updated
+- `apps/web/src/constants.test.ts` — added 6 tests preventing fan/fan-platform/unofficial/community-platform terminology from returning in source code (14 tests total)
