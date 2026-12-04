@@ -273,8 +273,8 @@ without touching catalog data, sync logic, or the homepage content.
 
 ### Git
 
-- Commit hash: (pending)
-- Push status: (pending)
+- Commit hash: 11016ad ("feat: redesign premium videos library")
+- Push status: ✅ Pushed to origin/master (local == remote)
 
 ---
 
@@ -354,8 +354,8 @@ Phase 1 design system and the real 111-video catalog. No catalog/sync changes.
 
 ### Git
 
-- Commit hash: (pending)
-- Push status: (pending)
+- Commit hash: 11016ad ("feat: redesign premium videos library")
+- Push status: ✅ Pushed to origin/master (local == remote)
 
 ---
 
@@ -399,5 +399,5 @@ system and the real 111-video catalog. No catalog/sync changes.
 
 ### Git
 
-- Commit hash: (pending)
-- Push status: (pending)
+- Commit hash: 11016ad ("feat: redesign premium videos library")
+- Push status: ✅ Pushed to origin/master (local == remote)
