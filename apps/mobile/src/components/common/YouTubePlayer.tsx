@@ -1,6 +1,6 @@
 import { WebView } from 'react-native-webview';
 import { View, StyleSheet, ActivityIndicator } from 'react-native';
-import { colors, radius } from '../theme/tokens';
+import { colors, radius } from '../../theme/tokens';
 
 export function YouTubePlayer({ videoId }: { videoId: string }) {
   const uri = `https://www.youtube.com/embed/${videoId}`;

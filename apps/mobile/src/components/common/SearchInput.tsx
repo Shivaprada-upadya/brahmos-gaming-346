@@ -1,5 +1,5 @@
 import { TextInput, StyleSheet, View } from 'react-native';
-import { colors, spacing, radius, controlHeight } from '../theme/tokens';
+import { colors, spacing, radius, controlHeight } from '../../theme/tokens';
 
 export function SearchInput({ value, onChangeText, placeholder }: { value: string; onChangeText: (t: string) => void; placeholder?: string }) {
   return (

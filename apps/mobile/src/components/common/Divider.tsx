@@ -1,5 +1,5 @@
 import { View, StyleSheet } from 'react-native';
-import { colors, spacing } from '../theme/tokens';
+import { colors, spacing } from '../../theme/tokens';
 
 export function Divider() {
   return <View style={styles.line} />;

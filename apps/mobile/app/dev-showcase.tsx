@@ -1,14 +1,14 @@
-import { ScreenContainer } from '../../src/components/common/ScreenContainer';
-import { SectionHeader } from '../../src/components/common/SectionHeader';
-import { AppButton } from '../../src/components/common/AppButton';
-import { AppCard } from '../../src/components/common/AppCard';
-import { SearchInput } from '../../src/components/common/SearchInput';
-import { LoadingState } from '../../src/components/common/LoadingState';
-import { EmptyState } from '../../src/components/common/EmptyState';
-import { ErrorState } from '../../src/components/common/ErrorState';
-import { Divider } from '../../src/components/common/Divider';
+import { ScreenContainer } from '../src/components/common/ScreenContainer';
+import { SectionHeader } from '../src/components/common/SectionHeader';
+import { AppButton } from '../src/components/common/AppButton';
+import { AppCard } from '../src/components/common/AppCard';
+import { SearchInput } from '../src/components/common/SearchInput';
+import { LoadingState } from '../src/components/common/LoadingState';
+import { EmptyState } from '../src/components/common/EmptyState';
+import { ErrorState } from '../src/components/common/ErrorState';
+import { Divider } from '../src/components/common/Divider';
 import { useState } from 'react';
-import { AppText } from '../../src/components/common/AppText';
+import { AppText } from '../src/components/common/AppText';
 
 export default function Showcase() {
   const [q, setQ] = useState('');

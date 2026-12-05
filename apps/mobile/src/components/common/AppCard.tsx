@@ -1,5 +1,5 @@
 import { Pressable, View, StyleSheet, type ViewProps } from 'react-native';
-import { colors, spacing, radius } from '../theme/tokens';
+import { colors, spacing, radius } from '../../theme/tokens';
 
 export function AppCard({ children, onPress, style }: ViewProps & { onPress?: () => void }) {
   const content = <View style={[styles.card, style]}>{children}</View>;

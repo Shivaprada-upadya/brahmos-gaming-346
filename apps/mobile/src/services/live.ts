@@ -11,7 +11,6 @@ export function getUpcoming() {
 }
 export function getPrevious() {
   const result = getHistoricalLivestreams(
-    // no manifest ids; derive from completed broadcasts
     catalogJson.videos
       .map(classifyBroadcast)
       .filter((b) => b && b.state === 'completed')

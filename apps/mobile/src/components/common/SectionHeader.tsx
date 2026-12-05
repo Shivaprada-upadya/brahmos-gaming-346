@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native';
-import { colors, spacing, typography } from '../theme/tokens';
+import { colors, spacing, typography } from '../../theme/tokens';
 
 export function SectionHeader({ title }: { title: string }) {
   return <View style={styles.wrap}><Text style={styles.title}>{title}</Text></View>;
