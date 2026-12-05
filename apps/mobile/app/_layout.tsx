@@ -11,6 +11,8 @@ export default function Layout() {
       <Tabs.Screen name="live" options={{ title: 'Live', tabBarIcon: ({ color }) => <Ionicons name="radio" size={22} color={color} /> }} />
       <Tabs.Screen name="about" options={{ title: 'About', tabBarIcon: ({ color }) => <Ionicons name="information-circle" size={22} color={color} /> }} />
       <Tabs.Screen name="video/[id]" options={{ href: null }} />
+      <Tabs.Screen name="settings" options={{ href: null }} />
     </Tabs>
   );
 }
+EOF
