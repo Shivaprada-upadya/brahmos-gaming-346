@@ -18,6 +18,7 @@
       }
     },
     "plugins": ["expo-router"],
-    "scheme": "brahmosgaming346"
+    "scheme": "brahmosgaming346",
+    "jsEngine": "jsc"
   }
 }
