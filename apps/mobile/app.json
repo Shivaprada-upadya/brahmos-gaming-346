@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Brahmos Gaming 346",
+    "slug": "brahmos-gaming-346",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#090B10"
+    },
+    "android": {
+      "package": "com.brahmosgaming346.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#090B10"
+      }
+    },
+    "plugins": ["expo-router"],
+    "scheme": "brahmosgaming346"
+  }
+}
