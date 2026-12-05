@@ -265,3 +265,8 @@
 - Added 22 classification tests in `utils/youtube.test.ts` (33 total tests).
 - All 111 catalog entries preserved; none currently have live metadata (all sections render honest empty states).
 - Verification: typecheck 0 errors, lint 0 errors, tests 33/33, validate 111 videos, build success.
+## [Unreleased]
+
+### Docs
+- Establish Brahmos Gaming 346 Android app architecture (Phase 0).
+

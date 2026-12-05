@@ -768,3 +768,11 @@ Removed all "fan platform"/"fan page"/"fan-made"/"unofficial" terminology from u
 - `apps/web/src/components/layout/Footer.tsx` — "fan platform" → "gaming website"; copyright "Fan platform." → "Official website."
 - `apps/web/src/pages/About.tsx` — "fan platform" → "official gaming website"; SEO description updated
 - `apps/web/src/constants.test.ts` — added 6 tests preventing fan/fan-platform/unofficial/community-platform terminology from returning in source code (14 tests total)
+
+## Phase 0 (Android) � Architecture and repository audit (COMPLETE)
+
+- Created docs/ANDROID_APP_ARCHITECTURE.md.
+- Verified catalog: 111 videos, 111 unique IDs.
+- Quality gates: lint 4 warnings (pre-existing), typecheck 1 pre-existing failure, tests 1 pre-existing failure, validate:catalog pass, build pass.
+- Restored unintended catalog timestamp change.
+
