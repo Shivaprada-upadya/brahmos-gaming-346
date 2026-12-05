@@ -780,3 +780,7 @@ Removed all "fan platform"/"fan page"/"fan-made"/"unofficial" terminology from u
 ## Phase 9 — Quality audit complete.
 - Root checks run: lint (warnings only), typecheck (pre-existing failure), tests (pre-existing failure), validate:catalog pass, build pass.
 
+
+## Phase 10 — Release APK build blocked.
+- Java present, but Android SDK, adb, Gradle and EAS CLI are not installed. No APK generated.
+
